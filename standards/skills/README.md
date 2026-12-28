@@ -4,7 +4,7 @@ Skills the playbook prescribes, in Claude Code's native layout: one folder per s
 
 | Skill | Does | Used in |
 |---|---|---|
-| [`threat-model`](threat-model/SKILL.md) | Drafts the threat-model summary of a Unit of Work during Mob Elaboration, with mitigations as acceptance criteria | [Chapter 06](../../playbook/06-security-shift-left.md), [Appendix A](../../playbook/appendix-a-worked-example.md) |
+| [`threat-model`](threat-model/SKILL.md) | Drafts the threat-model summary of a Unit of Work during Mob Elaboration: STRIDE on every Unit, an agentic pass based on MAESTRO when it has an AI agent, mitigations as acceptance criteria | [Chapter 06](../../playbook/06-security-shift-left.md), [Appendix A](../../playbook/appendix-a-worked-example.md) |
 | [`bolt-plan`](bolt-plan/SKILL.md) | Produces the Bolt plan from a Unit of Work at the plan gate, reading domain docs and ADRs first; stops before implementation | [Chapter 02](../../playbook/02-ways-of-working.md#a-day-inside-a-bolt), [Bolt plan template](../bolt-plan-template.md) |
 | [`tests-from-acs`](tests-from-acs/SKILL.md) | Writes tests from acceptance criteria before the implementation, each naming the failure it catches and failing for that reason; after implementation, runs the mutation check | [Chapter 02](../../playbook/02-ways-of-working.md#testing-under-ai-dlc), [Test review checklist](../test-review-checklist.md) |
 | [`lesson-to-steering`](lesson-to-steering/SKILL.md) | Turns a post-mortem, finding, or journal entry into the one steering change that prevents the class, as a draft PR | [Chapter 06](../../playbook/06-security-shift-left.md#operations-continuous-verification), [Chapter 07](../../playbook/07-devops-automation.md#ai-in-operations-the-third-ai-dlc-phase) |
