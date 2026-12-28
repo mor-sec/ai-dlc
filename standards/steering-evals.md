@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: developers, architects
-reviewed: 2026-09-29
+reviewed: 2026-12-28
 review-cadence: quarterly
 ---
 
@@ -88,9 +88,11 @@ Every failed trial gets its transcript read, and the failure goes in one of thre
 
 ## Regression and capability tasks
 
+The split between the two kinds, and the all-trials pass criterion above, draw on Anthropic's [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents).
+
 - **Regression tasks gate.** They guard lines that hold today and must keep holding. A regression task below *k*/*k* blocks the PR.
 - **Capability tasks report.** They guard a line the pod wants to keep even though it does not hold reliably yet. They run with the suite and their passes/*k* is recorded, but they never block a merge.
-- **Capability tasks graduate** to regression after passing *k*/*k* on two consecutive runs. At the quarterly run, a capability task older than two quarters is graduated, rewritten, or deleted together with the line it guards.
+- **A capability task becomes a regression task** after passing *k*/*k* on two consecutive runs. At the quarterly run, a capability task older than two quarters is made a regression task, rewritten, or deleted together with the line it guards.
 
 **A new line must beat its baseline.** The PR that adds a line, and its task, runs the task *k* times without the line and *k* times with it. If the task already passes *k*/*k* without the line, it is not testing the line: rewrite the task, or drop the line as unnecessary. If the line raises the pass count to *k*/*k*, the task enters as regression. If the line helps but falls short of *k*/*k*, rewrite the line, or keep it and enter the task as capability.
 
