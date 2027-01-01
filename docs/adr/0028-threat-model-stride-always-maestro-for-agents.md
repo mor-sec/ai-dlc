@@ -1,8 +1,8 @@
 # 0028 — Run STRIDE on every Unit and add an agentic pass based on MAESTRO when the Unit has an agent
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-28
-- **Deciders:** Playbook maintainers
+- **Deciders:** Playbook maintainers (Stephen Morleys)
 - **Unit of Work:** none; drafted in a project thread on 2026-12-28
 
 ## Context

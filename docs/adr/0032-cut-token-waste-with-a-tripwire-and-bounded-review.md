@@ -1,8 +1,8 @@
 # 0032 — Cut token waste with a tripwire and bounded agent review, not quotas
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2027-01-01
-- **Deciders:** Playbook maintainers
+- **Deciders:** Playbook maintainers (Stephen Morleys)
 - **Unit of Work:** none; drafted in a project thread on 2027-01-01
 
 ## Context
