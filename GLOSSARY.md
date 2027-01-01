@@ -141,6 +141,10 @@ Five questions the product owner answers before an idea enters Mob Elaboration: 
 
 One parallel strand of a fan-out Bolt: a set of files no other lane touches, the tests for them, and the agent session that builds them. Lane 0 holds what the others share (a schema, a port signature, a migration) and is reviewed before they start. Declared in the Bolt plan. [Bolt plan template](standards/bolt-plan-template.md)
 
+## Loop charter
+
+The approved agreement for one verification loop: its oracle, comparison, review limit, budget, and stop conditions. [Loop charter template](standards/loop-charter-template.md)
+
 ## Material change
 
 A change class in risk-based gating: schema migrations, authN/authZ, public API or event major versions, IaC touching network or IAM, new external dependencies. Needs a named approver and a stated rollback plan in addition to the routine gate. See also routine change, critical change. [Chapter 07](playbook/07-devops-automation.md#risk-based-gating)
@@ -168,6 +172,14 @@ The pod accountability that reviews agent output as it lands: correctness, archi
 ## Open Bolt
 
 A standing slot in which anyone may silently observe a pilot pod's Mob Construction for an hour and then ask questions. The main tool for moving stakeholders and skeptics from understanding AI-DLC to having seen it. [Chapter 12](playbook/12-adoption-strategy.md#socializing-the-ideas)
+
+## Oracle
+
+Something independent of the new code that says what the right output is: a running system, a formal specification, or a trusted example set. [Chapter 03](playbook/03-tooling-strategy.md#verification-loops)
+
+## Parallel run
+
+Running the old and new versions of a system on the same production inputs, with only the old one serving, and comparing them until every difference is gone or explained. Also called shadowing. [Chapter 10](playbook/10-legacy-modernization.md#running-old-and-new-side-by-side)
 
 ## Paved road
 
@@ -268,3 +280,7 @@ A business intent plus everything needed to execute it: stories with acceptance 
 ## Validation gate
 
 A point where a human reviews an AI-produced artifact before it becomes load-bearing: Unit of Work approval, Bolt plan approval, continuous code review, merge gate, deploy gate for material changes. The gates are the methodology; remove them and you have autopilot. [Chapter 01](playbook/01-ai-dlc-methodology.md#the-validation-gates)
+
+## Verification loop
+
+Agents repeating build, compare, and fix against an independent oracle: an inner loop in a sandbox, a human review of every merge, an outer loop on production evidence, and a memory step that turns corrections into rules. Runs under a loop charter. Outside this playbook the same setup is sometimes called a software factory, which here means something else. [Chapter 03](playbook/03-tooling-strategy.md#verification-loops)

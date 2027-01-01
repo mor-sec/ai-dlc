@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: developers, including agents
-reviewed: 2026-09-29
+reviewed: 2027-01-01
 review-cadence: quarterly
 ---
 
@@ -28,6 +28,15 @@ The problem this solves: the agent that wrote the code wrote the tests, in the s
 - [ ] **Contract tests were regenerated** from the schema, not hand-edited. A hand-edited contract test is a schema change hiding in a test.
 - [ ] **No existing test was changed, and no skip or xfail marker was added,** unless the Bolt plan's stop condition fired and the pod approved the change with a reason (the `test-change-approved` label).
 - [ ] **Mutation score on changed files is above the gate** (see below), or the PR states which surviving mutants are acceptable and why.
+
+## When tests are ported
+
+A migration rewrites the old system's tests in a new language or framework. The test-integrity check compares files that exist on the base branch, so a ported test counts as new and a loosened assertion passes unnoticed. Check these by hand, or with an agent session that did not do the port:
+
+- [ ] **Every original test has a ported counterpart,** or a stated reason for dropping it.
+- [ ] **Every assertion is at least as strict as the original.** Look for equality turned into "contains" or "is not null", widened tolerances, removed assertions, and caught exceptions.
+- [ ] **The ported test fails against a deliberately broken build** of the new code.
+- [ ] **Tests reach the code through its public interface.** A test that patches the old system's internals cannot judge the new one.
 
 ## The mechanical checks
 

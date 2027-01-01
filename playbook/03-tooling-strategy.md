@@ -153,6 +153,37 @@ Each unattended run has four controls, set in the workflow file and reviewed lik
 
 **Moving a workflow up a level** takes evidence and an ADR: a quarter at the lower level with its output reviewed, the rate at which humans accepted its comments or PRs unchanged, and no incident attributable to it. Moving it down takes one approver and no paperwork.
 
+## Verification loops
+
+Agents can produce a change faster than a pod can establish that it is right. A **verification loop** narrows that gap: agents build, compare the result with an independent source of truth, and fix the difference, many times over, while people review what comes out. It suits work too large for a few Bolts, such as a service migration.
+
+**Use one only when there is an oracle.** An oracle is something outside the new code that says what the right output is: a system already in production, a formal specification, or a trusted set of worked examples. Tests written by the same agents do not qualify, because they can share the code's mistakes ([Chapter 02](02-ways-of-working.md#testing-under-ai-dlc)). Where correctness is a matter of product judgment, run ordinary Bolts.
+
+```mermaid
+flowchart LR
+    T[Difference to fix] --> I[Inner loop: reproduce, fix,<br/>check in a sandbox]
+    I --> R{Human review}
+    R -- rejected --> I
+    R -- merged --> O[Outer loop: compare on<br/>production traffic]
+    O -- still differs --> T
+    O -- gone --> D[Close the task]
+    R -- correction --> M[Memory: rule, check, or test]
+    M --> I
+```
+
+| Part | What happens | What makes it work |
+|---|---|---|
+| **Inner loop** | An agent reproduces one difference in a sandbox, fixes it, and adds a test that failed before the fix | Checks that finish in seconds. An agent waiting on a deployment to learn anything gets a few attempts a day |
+| **Human review** | A person decides whether the difference is a fault or an intended change, and whether the fix is one the team would keep | The oracle rewards matching output, so a throwaway workaround passes it. Only a reader catches that |
+| **Outer loop** | The merged fix runs beside the live system without serving anyone, and the task closes when its difference stops appearing | Differences grouped by cause, so one fault is one task and not thousands of log lines |
+| **Memory** | A reviewer's correction becomes a steering line, a CI check, or a test, and an agent searches for the same mistake elsewhere | A person approves each rule ([`lesson-to-steering`](../standards/skills/lesson-to-steering/SKILL.md)) |
+
+**The gates do not move.** Each agent run in the loop has an [autonomy level](#agent-autonomy-levels), and no level merges. Unattended runs propose routine changes only; material and critical ones are built at Level 0. The review budget in [Chapter 02](02-ways-of-working.md#sustainable-pace) sets the loop's speed: when the queue is full, the agents stop.
+
+**People's work moves outward.** Early on, the pod reviews individual fixes. As corrections accumulate as rules, more of its time goes to improving the checks and deciding the unclear cases. That shift is earned with evidence from the outer loop, and it does not remove the review.
+
+Before the first unattended run, the pod writes a [loop charter](../standards/loop-charter-template.md): the oracle and proof that it catches faults, the comparison, the review limit, the budget, and the stop conditions. The same file holds the published case behind this section. For a migration, the comparison itself is described in [Chapter 10](10-legacy-modernization.md#running-old-and-new-side-by-side).
+
 ## Evaluating alternatives
 
 Tool-agnostic criteria — score 1–5, review annually or when a pod escalates:
@@ -186,6 +217,7 @@ Standardizing on one primary agent ([ADR 0002](../docs/adr/0002-claude-code-as-p
 - **Stale CLAUDE.md.** Worse than none — the agent confidently follows outdated rules. Assign ownership (the pod's domain anchor).
 - **Prompt libraries as strategy.** Prompt collections rot instantly; steering files and skills are versioned, reviewed, and attached to the repo where they act.
 - **The unattended merger.** A scheduled agent given merge rights "just for dependency bumps", which then merges a compromised package or a change a prompt-injected issue asked for. Unattended agents author; people merge.
+- **The loop with no oracle.** Agents iterate for a week against tests they wrote themselves, and every number improves except the one nobody measured. If nothing independent can say the output is wrong, more iterations only add confidence.
 - **Unbounded permissions for convenience.** One `rm -rf` story ends your rollout. Expand the allowlist deliberately, never wholesale.
 - **Vendor dependence by omission.** No retention terms on file, no fallback drill, no eval suite; the first model deprecation becomes a quarter of rework. Governance is a page of ADRs and one drill a year; write them before the pilot starts.
 - **Cutting tokens instead of waste.** A quota per developer, a cheaper reviewer, a skipped plan. The bill falls for a month, and the rework arrives the month after.
@@ -196,12 +228,13 @@ Standardizing on one primary agent ([ADR 0002](../docs/adr/0002-claude-code-as-p
 - **Version steering artifacts like code**: PRs, reviews, CHANGELOG. A steering regression is a production regression waiting to happen.
 - **Give the agent the *why*.** Steering lines with rationale ("use X because Y") generalize; bare rules get misapplied at the edges.
 - **Headless agent in CI** for mechanical chores (changelog drafts, doc-link checks, first-pass PR review comments) — but CI agents comment, humans merge. Declare each workflow's [autonomy level](#agent-autonomy-levels) in the workflow file.
+- **Speed up the inner check before adding agents.** More agents on a slow check means more agents waiting. Build the local comparison first, then widen the [loop](#verification-loops).
 - **Watch your token economics** per Unit of Work, not per seat — an expensive plan that prevents a wrong build is the cheapest thing you bought all week. Details and the current tier table: [model selection reference](../standards/model-selection.md).
 
 ## References
 
-- Decisions: [ADR 0002 — Claude Code as primary agent](../docs/adr/0002-claude-code-as-primary-agent.md) · [ADR 0007 — Steering evals](../docs/adr/0007-steering-evals-gate-steering-changes.md) · [ADR 0010 — Vendor governance](../docs/adr/0010-vendor-governance-for-the-primary-agent.md) · [ADR 0012 — Model tiers by use case](../docs/adr/0012-model-tiers-by-use-case-effort-first.md) · [ADR 0014 — Agent autonomy levels](../docs/adr/0014-agent-autonomy-levels.md) · [ADR 0019 — Fan-out within one approved Bolt plan](../docs/adr/0019-fan-out-within-one-approved-bolt-plan.md) · [ADR 0020 — Steering evals run multiple trials](../docs/adr/0020-steering-evals-run-multiple-trials.md) · [ADR 0021 — Session hygiene](../docs/adr/0021-restart-before-escalating-session-hygiene.md) · [ADR 0023 — Org agent baseline](../docs/adr/0023-org-agent-baseline-managed-settings-and-plugin.md)
+- Decisions: [ADR 0002 — Claude Code as primary agent](../docs/adr/0002-claude-code-as-primary-agent.md) · [ADR 0007 — Steering evals](../docs/adr/0007-steering-evals-gate-steering-changes.md) · [ADR 0010 — Vendor governance](../docs/adr/0010-vendor-governance-for-the-primary-agent.md) · [ADR 0012 — Model tiers by use case](../docs/adr/0012-model-tiers-by-use-case-effort-first.md) · [ADR 0014 — Agent autonomy levels](../docs/adr/0014-agent-autonomy-levels.md) · [ADR 0019 — Fan-out within one approved Bolt plan](../docs/adr/0019-fan-out-within-one-approved-bolt-plan.md) · [ADR 0020 — Steering evals run multiple trials](../docs/adr/0020-steering-evals-run-multiple-trials.md) · [ADR 0021 — Session hygiene](../docs/adr/0021-restart-before-escalating-session-hygiene.md) · [ADR 0023 — Org agent baseline](../docs/adr/0023-org-agent-baseline-managed-settings-and-plugin.md) · [ADR 0029 — Verification loops](../docs/adr/0029-verification-loops-where-an-oracle-exists.md)
 - Previous: [Chapter 02 — Ways of Working](02-ways-of-working.md) · Next: [Chapter 04 — Architecture](04-architecture.md)
-- Templates: [CLAUDE.md starter](../standards/claude-md-template.md)
+- Templates: [CLAUDE.md starter](../standards/claude-md-template.md) · [Loop charter](../standards/loop-charter-template.md)
 - [Claude Code docs](https://docs.claude.com/en/docs/claude-code) · [Model Context Protocol](https://modelcontextprotocol.io)
 - Cost: [Token efficiency reference](../standards/token-efficiency.md) · [ADR 0032 — Tripwire and bounded review](../docs/adr/0032-cut-token-waste-with-a-tripwire-and-bounded-review.md)

@@ -60,6 +60,7 @@ Ready-to-use artifacts in [`standards/`](standards/):
 - [Token Efficiency Reference](standards/token-efficiency.md) — where tokens go, twelve waste patterns with a fix for each, the token tripwire, and a fifteen-minute check (reviewed quarterly)
 - [Metrics Reference](standards/metrics-reference.md) — one definition per metric: source, cadence, healthy direction, and the pilot baseline
 - [Observability Stack Reference](standards/observability-stack.md) — OpenTelemetry as the contract, the current backend (CloudWatch Omni), its access and pricing model, and the agent-telemetry wiring (reviewed quarterly)
+- [Loop Charter Template](standards/loop-charter-template.md) — what a pod agrees before agents iterate unattended: the oracle, the comparison, the review limit, and the stop conditions, with the published Anthropic migration behind it (reviewed quarterly)
 - [Pilot Charter Template](standards/pilot-charter-template.md) — the signed Wave 1 contract: scope, baseline, success and stop criteria, budget, review date
 - [AI Failure Reference](standards/ai-failure-reference.md) — why AI initiatives fail, what the published failure rates really measured, and the control for each cause (reviewed quarterly)
 - [Community of Practice Charter Template](standards/community-of-practice-charter-template.md) — roles, rituals, contribution flow, and health metrics for the community that sustains adoption
