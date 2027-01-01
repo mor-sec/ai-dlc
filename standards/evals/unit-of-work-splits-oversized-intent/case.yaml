@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: unit-of-work-splits-oversized-intent
+context:
+  scaffold_script: setup.sh

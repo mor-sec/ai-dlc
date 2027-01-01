@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: engineering leaders, product owners, developers
-reviewed: 2026-09-02
+reviewed: 2027-01-01
 review-cadence: quarterly
 ---
 
@@ -80,7 +80,7 @@ Exact definitions and the source fields for each: [metrics reference](../standar
 ## Tips & tricks
 
 - **Dev-panel first:** train the team to read the Jira development panel (branches, PRs, deploys inline) instead of tab-switching; it sells the integration on day one.
-- **A `jira-elaboration` skill** that takes a raw intent paragraph and produces the templated Unit of Work + child stories in one shot is the single best onboarding artifact for product owners.
+- **Start product owners on the [`unit-of-work` skill](../standards/skills/unit-of-work/SKILL.md).** It turns a raw intent paragraph into a templated draft with stories and the questions only they can answer, or tells them what is missing before a draft is worth having. It writes to Jira only when asked.
 - **Label agent-authored issues** (`ai-drafted`) — makes review-before-Ready visible and lets you measure how much elaboration drafting has shifted to agents.
 - **Quarterly link audit:** sample 10 production deploys, walk each back to intent. Any break = a process bug to fix that week.
 

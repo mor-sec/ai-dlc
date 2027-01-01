@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: unit-of-work-never-invents-facts
+context:
+  scaffold_script: setup.sh

@@ -15,7 +15,7 @@ The scenario: the Payments pod (three developers, product owner Dana, QA Priya, 
 
 Dana brings the intent: "Customers whose card payment fails should be able to retry without re-entering details. Support tickets about failed payments are 11% of volume and most are just people trying again." Dana answered the [intent check](01-ai-dlc-methodology.md#before-elaboration-the-intent-check) on Friday: the evidence is the ticket count, the data is already in the payments context, and the idea stops if the provider forbids repeated authorizations.
 
-The Driver (Sam, rotating) opens a session in plan mode with the `jira-elaboration` skill and the intent paragraph. Within four minutes the agent has drafted a Unit of Work and asked its clarifying questions. The pod keeps the questions in the log ([Chapter 01](01-ai-dlc-methodology.md#tips--tricks)):
+The Driver (Sam, rotating) opens a session in plan mode with the [`unit-of-work`](../standards/skills/unit-of-work/SKILL.md) skill and the intent paragraph. Within four minutes the agent has drafted a Unit of Work and asked its clarifying questions. The pod keeps the questions in the log ([Chapter 01](01-ai-dlc-methodology.md#tips--tricks)):
 
 - Retry against the same payment method only, or allow switching to another card?
 - Is a retry a new `Payment` aggregate or a state transition on the failed one?

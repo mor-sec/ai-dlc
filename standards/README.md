@@ -22,6 +22,7 @@ Then ask for the work in your own words ("write the plan for docs/units/PAY-512.
 
 ## What the skills need from your repo
 
+- **A business intent** for `unit-of-work`: a sentence, a ticket, or notes. The other skills start from its output.
 - **A Unit of Work** in a markdown file, a GitHub issue, a Jira issue, or the session. The [template](unit-of-work-template.md) shows its shape.
 - **A `CLAUDE.md`** with the test command, the layout, and a security section naming the controls that exist ([template](claude-md-template.md)).
 - **Domain docs**, if you have them, under `docs/domain/<context>/`. A skill says what it could not find.

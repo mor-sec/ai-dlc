@@ -29,7 +29,7 @@ Effort is the setting that controls how much the model thinks per request; `n/a`
 | Use case | Model | Effort | Why |
 |---|---|---|---|
 | Mob Elaboration for a new or cross-context area; event-storming; context-map proposals | Fable 5.1 (Opus 5 `xhigh` under zero retention) | `high` | The worst place to economise: a wrong decomposition costs weeks, not a pod-day |
-| Mob Elaboration for a routine Unit inside a known context | Opus 5 | `high` | Frontier judgment without the long-turn model |
+| Mob Elaboration for a routine Unit inside a known context ([`unit-of-work`](skills/unit-of-work/SKILL.md)) | Opus 5 | `high` | Frontier judgment without the long-turn model |
 | Threat-model pass ([`threat-model`](skills/threat-model/SKILL.md)) | Opus 5 | `high` | Security judgment inside a ten-minute ritual; frontier-plus turns are too long for it |
 | Bolt plan, single context ([`bolt-plan`](skills/bolt-plan/SKILL.md)) | Opus 5 | `xhigh` | Plan quality compounds through everything downstream |
 | Bolt plan, cross-context or legacy carve | Fable 5.1 | `high` | The riskiest plans in the method |
