@@ -1,0 +1,12 @@
+{
+  "name": "ai-dlc",
+  "description": "AI-DLC skills and the templates they use",
+  "owner": { "name": "AI-DLC" },
+  "plugins": [
+    {
+      "name": "aidlc-baseline",
+      "source": "./standards",
+      "description": "Threat model, Bolt plan, tests from acceptance criteria, incident investigation, and lesson-to-steering skills"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "aidlc-baseline",
+  "displayName": "AI-DLC baseline",
+  "version": "0.1.0",
+  "description": "Threat model, Bolt plan, tests from acceptance criteria, incident investigation, and lesson-to-steering skills, with the AI-DLC templates they use",
+  "author": { "name": "AI-DLC" },
+  "keywords": ["ai-dlc", "sdlc", "planning", "testing", "threat-modeling", "incident-response"]
+}

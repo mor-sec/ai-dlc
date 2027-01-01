@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: developers, security engineers
-reviewed: 2026-09-29
+reviewed: 2027-01-01
 review-cadence: quarterly
 ---
 
@@ -65,6 +65,8 @@ description: <One or two sentences the agent matches against the task. Say WHAT 
 - **Test it in a fresh session.** The skill's whole value is that an agent with no memory of the last conversation does the procedure right. If it only works after you explained things, the explanation belongs in the skill.
 - **Description is the trigger.** The agent chooses skills by matching the description against the task. Write it the way a task would be phrased, name the artifact it acts on, and say when *not* to use it if there is a close sibling.
 - **Under ~100 lines.** Longer skills mean the procedure has two skills in it, or the steps are describing rather than instructing. Move reference material into a supporting file the steps point at.
+- **Keep it self-contained.** An installed plugin holds only its own folder, so a link that leaves the plugin is dead on the user's machine. Put what the procedure needs in the skill's folder or the plugin's shared templates, and write out a rule instead of citing a chapter for it. `scripts/check-structure.py` fails on a skill link that leaves `standards/`.
+- **Take inputs from where people keep them.** Name a markdown file, a GitHub issue, and the team's tracker as equals, and say what to do when a tool is not connected.
 - **Steps read files before they write them.** The most common cold-start failure is an agent inventing what it could have looked up. Make the lookup an explicit step.
 - **Version and change-log it.** A skill regression is a process regression across every pod that uses it. Skills go through PRs, with a reviewer who runs it cold, and with a golden task in the [steering evals](steering-evals.md) suite that guards its most important rule.
 

@@ -9,7 +9,7 @@ Produces the "Threat model summary" section of a Unit of Work, with each mitigat
 
 ## Inputs
 
-- The Unit of Work markdown: intent, domain context, stories with acceptance criteria. From the Jira Epic description, or the draft in the current session.
+- The Unit of Work markdown: intent, domain context, stories with acceptance criteria. From wherever the team keeps it: a markdown file, a GitHub issue (`gh issue view <n>`), a Jira issue (MCP), or the draft in the session. If you cannot find it, ask; do not reconstruct it.
 - The repo's `CLAUDE.md` security section: the controls that actually exist (query builder, authZ pattern, secrets manager, validation points).
 - `docs/domain/<context>/model.md` and `events.md` for the bounded context(s) named in the Unit of Work.
 - When the agentic pass runs: [agentic-pass.md](agentic-pass.md), plus the agent's tool list, permissions, and prompt files if they exist.
@@ -27,14 +27,14 @@ The steps follow Shostack's Four Question Framework: what are we working on (1�
 1. Read the inputs. Do not start listing threats before reading the security section of `CLAUDE.md` and the domain model; the point is to cite real controls and real invariants.
 2. List **assets touched**: data classes (PII, payment instruments, credentials, money balances), aggregates whose invariants the stories change, and any external system called.
 3. Trace each story's flow and mark every **trust boundary crossed**: user session → API, service → service, service → data store, anything leaving the perimeter (provider, email, webhook).
-4. Decide whether the **agentic pass** runs. It runs if the Unit adds or changes any of these: a model that chooses or calls tools; an MCP server; content the model retrieves or remembers; one agent messaging another; or the steering, skills, hooks, permissions, or CI jobs of a development agent. A model call that has none of them gets STRIDE plus the abuse cases in [Chapter 13](../../../playbook/13-building-ai-features.md#untrusted-input-and-output-in-user-flows). Write the decision and its trigger on the `Agentic pass` line.
+4. Decide whether the **agentic pass** runs. It runs if the Unit adds or changes any of these: a model that chooses or calls tools; an MCP server; content the model retrieves or remembers; one agent messaging another; or the steering, skills, hooks, permissions, or CI jobs of a development agent. A model call that has none of them gets STRIDE plus four questions: direct and indirect prompt injection, data leaking through the answer, cost exhaustion through long or looping requests, and content that breaks policy. Write the decision and its trigger on the `Agentic pass` line.
 5. **STRIDE pass, every Unit.** Walk each element and boundary with [stride.md](stride.md). Then ask what becomes possible only because these parts are joined. Keep a threat only if it has a plausible actor and a concrete path through *this* Unit's stories: entry point → steps → asset. Target **2 to 5 abuse cases**. Twenty is a workshop, not an elaboration pass.
 6. **Agentic pass, if triggered.** Follow [agentic-pass.md](agentic-pass.md): all seven layers, then the cross-layer chains. Add **up to 5 abuse cases**, and merge any that repeat a STRIDE one.
 7. Tag each abuse case with its STRIDE letter, its layers if agentic, and impact and likelihood as high, medium, or low. Order by impact first. **Never drop a high-impact threat for low likelihood**: keep it, or list it under Risks & open questions for a human to accept.
 8. For each abuse case, write **one mitigation as an acceptance criterion**: `Given <state>, when <action>, then <observable outcome> and <what must not happen>`. Include the negative outcome ("and no event is published") so the test cannot pass by accident.
 9. Set **escalation**: write `Security escalation: yes` if assets include authN/authZ, money movement, PII, or cryptography, or if an agent can write, spend, send, or delete without a person confirming. Leave `Reviewer at merge gate:` blank. Otherwise `no`.
 10. Run the checks under Verification and fix what fails.
-11. Insert the section into the Unit of Work. **Do not transition the Jira issue** and do not mark the checklist item done; the pod does both in the room.
+11. Insert the section into the Unit of Work. If the Unit lives in a tracker you cannot write to, save the section as a markdown file and say where. **Do not change the Unit's status** in any tracker, and do not mark the checklist item done; the pod does both in the room.
 
 ## Rules
 

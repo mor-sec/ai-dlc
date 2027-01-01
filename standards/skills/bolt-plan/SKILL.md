@@ -9,7 +9,7 @@ Turns an approved Unit of Work into the plan the pod approves before constructio
 
 ## Inputs
 
-- The Unit of Work, by Jira key, pulled from Jira (MCP) or the draft in context: intent, stories and ACs, domain context, threat-model summary, out-of-scope list, execution notes.
+- The Unit of Work, from wherever the team keeps it: a markdown file, a GitHub issue (`gh issue view <n>`), a Jira issue (MCP), or the draft in the session. If you cannot find it, ask; do not reconstruct it. You need its intent, stories and ACs, domain context, threat-model summary, out-of-scope list, and execution notes. Use that source's own id (`PAY-512`, `#42`, the file name) wherever a template shows `PROJ-123`.
 - The repo's `CLAUDE.md`: commands, layering rules, security constraints, protected paths.
 - `docs/domain/<context>/model.md`, `language.md`, and `events.md` for every context the Unit names.
 - Every ADR the Unit lists, plus a scan of `docs/adr/` titles for any it missed.
@@ -27,7 +27,10 @@ Turns an approved Unit of Work into the plan the pod approves before constructio
 3. Write the Approach in three sentences maximum, naming the one design choice a reviewer would want to argue about. If there is no arguable choice, say so.
 4. Build the Files table by tracing each AC to the code path it changes. Every row has a "why"; every row maps to at least one AC or to a docs update the Definition of Done requires (`docs/domain/`, event catalog).
 5. Build the Test strategy table with one row per AC minimum, and a row for the negative path of every AC with a "must not happen" clause. Each row's last column names a production failure, not a behaviour. Contract tests are listed as regenerated from their schema.
-6. Classify the change using Chapter 07's classes: any touch to migrations, auth, IAM, network IaC, public contracts, or money paths is at least material. Name the approver the class requires. Write the rollback as one action.
+6. Classify the change, name the approver the class requires, and write the rollback as one action. If the repo's `CLAUDE.md` defines its own classes, use those. Otherwise:
+   - **Routine:** code inside one bounded context, additive event fields, docs, patch or minor dependency updates. One human review.
+   - **Material:** any touch to migrations, auth, IAM, network IaC, public contracts, money paths, or a new external dependency. Also a named approver: the pod lead, or security for its own domains.
+   - **Critical:** data deletion or backfill, cryptography, cross-context saga changes, changes to production data access. Also a second approver and a change window.
 7. Copy the standard stop conditions from the template verbatim, then add any Unit-specific ones (a named file that must not change, a query that must stay under a limit).
 8. Estimate the diff size from the Files table. If it is likely to exceed ~500 lines, split the slice now and say so.
 9. Write the file. Stop. **Do not begin implementation**; the pod approves the plan and ticks the Approval box.

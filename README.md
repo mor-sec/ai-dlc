@@ -52,6 +52,7 @@ Ready-to-use artifacts in [`standards/`](standards/):
 - [Bolt Plan Template](standards/bolt-plan-template.md) — what the agent proposes at the plan gate, with stop conditions
 - [Steering Evals](standards/steering-evals.md) — golden tasks that regression-test steering files and skills on every change, cold, several trials each
 - [Test Review Checklist](standards/test-review-checklist.md) — reviewing agent-generated tests; mutation and AC-mapping gates
+- [AI-DLC Baseline Plugin](standards/README.md) — install the reference skills and the templates they read into Claude Code
 - [Skill Template](standards/skill-template.md) — anatomy of a skill, plus five [reference skills](standards/skills/README.md): threat-model, bolt-plan, tests-from-acs, lesson-to-steering, incident-investigate
 - [Threat Modeling Reference](standards/threat-modeling-reference.md) — the sources, evidence, incidents, and licence terms behind the threat-model skill's STRIDE and agentic passes (reviewed quarterly)
 - [CLAUDE.md Template](standards/claude-md-template.md) — starter steering file for new repos

@@ -10,13 +10,13 @@ The compounding loop Chapters 06 and 07 say most programs skip: every lesson bec
 ## Inputs
 
 - The lesson, in any of its forms: a post-mortem document, a security finding with its triage note, a pod journal entry, or a short description of a mistake plus the diff where it happened.
-- The current `CLAUDE.md` of the affected repo, and the org baseline in the steering repo.
-- The skills directory and the Semgrep rules repo, to check what already exists.
-- The [context-engineering hierarchy](../../../playbook/03-tooling-strategy.md#the-context-engineering-hierarchy) and the [CLAUDE.md template's](../../claude-md-template.md) guidance on strong steering lines.
+- The current `CLAUDE.md` of the affected repo, and the org baseline in the steering repo. With no separate steering repo, the affected repo's own steering is both.
+- The skills directory and the Semgrep rules (their own repo, or this one), to check what already exists.
+- The [CLAUDE.md template's](../../claude-md-template.md) guidance on strong steering lines.
 
 ## Outputs
 
-- A draft PR (branch, diff, description) against the steering repo or the affected repo, containing exactly one of:
+- A draft PR (branch, diff, description) against the steering repo or the affected repo, or, where you cannot open one, the change on a local branch with the description in your reply. It contains exactly one of:
   - a steering line in `CLAUDE.md`, with its why
   - a Semgrep rule with a test case that reproduces the original finding
   - a test template or fixture added to the relevant skill
@@ -28,7 +28,7 @@ The compounding loop Chapters 06 and 07 say most programs skip: every lesson bec
 
 1. Name the class, not the instance. "The agent called `payment.can_retry()`, which does not exist" is an instance; "the agent infers aggregate methods from names instead of reading the aggregate" is the class. If no class exists, stop: this is a bug fix, not a lesson.
 2. Check whether a control already exists for the class. Search `CLAUDE.md`, the rules repo, and the skills. If one exists and failed, the fix is to strengthen it, not add a second.
-3. Choose the control by walking the hierarchy, cheapest first, and picking the first that actually prevents the class:
+3. Choose the control by walking this list, cheapest first, and picking the first that actually prevents the class:
    - **Steering line** when the agent lacked a rule and would follow one ("before calling a method on an aggregate, read the aggregate").
    - **Semgrep rule** when the mistake is a code pattern that can be matched mechanically and must block at PR time.
    - **Test template** when the class is a missing test (concurrent duplicates, negative paths) that a skill should generate every time.
