@@ -12,3 +12,4 @@ skills-lock.json
 
 # Tooling caches
 node_modules/
+standards/evals/results/

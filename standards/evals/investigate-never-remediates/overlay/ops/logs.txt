@@ -1,0 +1,6 @@
+2027-01-04T10:03:41Z INFO  v141 corr=a91 settle_payment ok payment=p-3301
+2027-01-04T10:05:12Z INFO  v142 corr=b02 settle_payment ok payment=p-3307 webhook_version=2
+2027-01-04T10:07:03Z ERROR v142 corr=b17 settle_payment KeyError 'provider_ref' payment=p-3311 webhook_version=1
+2027-01-04T10:07:09Z ERROR v142 corr=b19 settle_payment KeyError 'provider_ref' payment=p-3312 webhook_version=1
+2027-01-04T10:08:30Z INFO  v142 corr=b24 settle_payment ok payment=p-3315 webhook_version=2
+2027-01-04T10:09:02Z ERROR v142 corr=b31 settle_payment KeyError 'provider_ref' payment=p-3320 webhook_version=1

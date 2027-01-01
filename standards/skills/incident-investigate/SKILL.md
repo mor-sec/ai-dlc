@@ -10,7 +10,7 @@ Gives the on-call human a hypothesis and the evidence for it instead of a blank 
 ## Inputs
 
 - The alert or incident: alert name, SLO or symptom, time of first breach, affected service or bounded context.
-- Observability access via MCP: structured logs with correlation IDs, traces across context boundaries, metrics and SLO burn rates, deploy markers ([Chapter 07](../../../playbook/07-devops-automation.md#observability-requirements)); the current backend and server are in the [observability stack reference](../../observability-stack.md).
+- Observability access via MCP: structured logs with correlation IDs, traces across context boundaries, metrics and SLO burn rates, deploy markers. If no observability server is connected, work from the exports and files you are given and list what you could not query. The current backend and server are in the [observability stack reference](../../observability-stack.md).
 - GitHub deployment events and open PRs for the affected repos in the last 24 hours; feature-flag changes in the same window.
 - `docs/domain/<context>/events.md` and the context map, to know which upstream contexts feed the affected one.
 - The runbook index, to recognise a known failure class.
@@ -18,7 +18,7 @@ Gives the on-call human a hypothesis and the evidence for it instead of a blank 
 
 ## Outputs
 
-- An **investigation note** posted to the incident ticket, in this shape:
+- An **investigation note** posted to the incident ticket, or placed at the top of the timeline file when there is no ticket you can write to, in this shape:
   - Symptom: what is breaching, since when, blast radius (users, contexts, regions)
   - What changed: deploys, flag flips, config or IaC changes, upstream schema versions in the window, each with a link
   - Hypotheses, ranked, each with the evidence for and against and a one-line test that would confirm it
@@ -34,7 +34,7 @@ Gives the on-call human a hypothesis and the evidence for it instead of a blank 
 4. Form hypotheses. For each, write the evidence for, the evidence against, and the cheapest confirming test (a query, a trace filter, a comparison with the previous deploy). Rank by evidence, not by plausibility.
 5. Check the runbook index. If the symptom and top hypothesis match a runbook, say so by name; the human triggers it.
 6. Post the note. Keep investigating while the human acts, and append to the timeline: each action taken, by whom, at what time, and what the metrics did after.
-7. When the incident is resolved, finish the timeline with the resolving action and hand off to `lesson-to-steering` with the question Chapter 07 asks: what steering line, test template, alert, or module change makes this class impossible?
+7. When the incident is resolved, finish the timeline with the resolving action and hand off to `lesson-to-steering` with one question: what steering line, test template, alert, or module change makes this class impossible?
 
 ## Rules
 

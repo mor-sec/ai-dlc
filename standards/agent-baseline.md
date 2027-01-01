@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: platform pod, security engineers, developers setting up a repo
-reviewed: 2026-09-29
+reviewed: 2027-01-01
 review-cadence: quarterly
 ---
 
@@ -113,6 +113,8 @@ claude-marketplace/
 └── plugins/aidlc-baseline/
     ├── .claude-plugin/plugin.json
     ├── skills/                  # the five reference skills, one folder each
+    ├── *.md                     # the templates and references the skills read
+    ├── evals/                   # the skills' golden tasks
     ├── agents/
     │   └── fresh-eyes-reviewer.md
     └── hooks/
@@ -120,7 +122,9 @@ claude-marketplace/
         └── test-integrity.sh
 ```
 
-Plugin skills are namespaced by the plugin (`/aidlc-baseline:bolt-plan`). A skill only one repo will ever use stays in that repo's `.claude/skills/` ([skill template](skill-template.md)).
+Plugin skills are namespaced by the plugin (`/aidlc-baseline:bolt-plan`). This repo's [`standards/` folder](README.md) is the source for the skills, templates, and golden tasks, and installs as a plugin as it stands. Keep the templates two levels above each `SKILL.md`, because the skills link to them by relative path. The hooks and the reviewer subagent are not packaged there yet: take the hook from [Baseline hooks](#baseline-hooks) and write the reviewer for your organization.
+
+A skill only one repo will ever use stays in that repo's `.claude/skills/` ([skill template](skill-template.md)).
 
 ## Baseline hooks
 

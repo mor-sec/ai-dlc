@@ -11,6 +11,7 @@
   links to a playbook chapter or standard.
 - ADRs: numbered 0001 upward with no gaps or duplicates, each with Status,
   Date, and Deciders.
+- Skills: no link leaves standards/, which ships as a plugin on its own.
 
 No dependencies. Headings inside fenced code blocks are ignored, since
 templates wrap their copyable body in a fence. Optional argument: the repo
@@ -165,6 +166,14 @@ def check_adrs() -> None:
         errors.append(f"docs/adr: gap in numbering, no {missing:04d}")
 
 
+def check_skill_links() -> None:
+    standards = (ROOT / "standards").resolve()
+    for path in sorted((standards / "skills").glob("*/*.md")):
+        for target in sorted(link_targets(path, body_lines(path))):
+            if not target.is_relative_to(standards):
+                errors.append(f"{rel(path)}: link to {target.relative_to(ROOT)} leaves standards/, so it is dead once installed")
+
+
 def main() -> int:
     playbook = sorted((ROOT / "playbook").glob("*.md"))
     standards = sorted((ROOT / "standards").glob("*.md"))
@@ -176,6 +185,7 @@ def main() -> int:
     check_readme(playbook + standards)
     check_glossary(chapters.get(1))
     check_adrs()
+    check_skill_links()
 
     for e in errors:
         print(e)
