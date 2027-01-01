@@ -1,7 +1,7 @@
 ---
 owner: security-engineering
 audience: security engineers, developers
-reviewed: 2026-09-29
+reviewed: 2026-12-28
 review-cadence: quarterly
 ---
 
@@ -29,8 +29,9 @@ Everything from the classic SDL still applies. New or amplified:
 Every Unit of Work gets a **threat-model pass inside Mob Elaboration** — this is the actual "shift left":
 
 - The AI drafts a lightweight STRIDE-style threat model from the Unit of Work: assets touched, trust boundaries crossed, abuse cases, proposed mitigations. Package this as a `threat-model` skill ([Chapter 03](03-tooling-strategy.md)) so it's a 10-minute ritual, not a workshop; the reference implementation is [`standards/skills/threat-model/`](../standards/skills/threat-model/SKILL.md).
+- When the Unit contains or configures an AI agent, model tools, an MCP server, retrieval, or memory, the same skill adds an **agentic pass** based on MAESTRO: seven layers from the model to the agent ecosystem, then the attack chains that cross them. Changes to the pod's own development agents count. Sources and limits are in the [threat modeling reference](../standards/threat-modeling-reference.md).
 - The pod reviews; mitigations become **acceptance criteria in the Unit of Work** — which means agents implement them and tests verify them, for free, downstream.
-- **Escalation rule:** Units touching authN/authZ, money movement, PII, or crypto get a security engineer in the elaboration session and a named security reviewer at the merge gate.
+- **Escalation rule:** Units touching authN/authZ, money movement, PII, or crypto, or letting an agent write, spend, send, or delete without a person confirming, get a security engineer in the elaboration session and a named security reviewer at the merge gate.
 
 ### Construction: secure steering + automated verification
 
@@ -104,7 +105,7 @@ The rules that follow from the table:
 
 ## References
 
-- Decisions: [ADR 0016 — Data in agent context and generated-code ownership](../docs/adr/0016-data-in-agent-context.md)
+- Decisions: [ADR 0016 — Data in agent context and generated-code ownership](../docs/adr/0016-data-in-agent-context.md) · [ADR 0028 — STRIDE on every Unit, an agentic pass for agents](../docs/adr/0028-threat-model-stride-always-maestro-for-agents.md)
 - OWASP: [Top 10](https://owasp.org/www-project-top-ten/), [LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/), ASVS
 - [Wiz: AppSec under AI-DLC](https://www.wiz.io/academy/ai-security/ai-driven-development-lifecycle-ai-dlc)
 - Previous: [Chapter 05 — Rapid Prototyping](05-rapid-prototyping.md) · Next: [Chapter 07 — DevOps Automation](07-devops-automation.md)

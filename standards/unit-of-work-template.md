@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: product owners, developers
-reviewed: 2026-09-24
+reviewed: 2026-12-28
 review-cadence: quarterly
 ---
 
@@ -50,9 +50,10 @@ fails, accessibility for UI. See Chapter 02.)
 From the elaboration threat-model pass (see Chapter 06):
 - Assets touched: <data, money, credentials>
 - Trust boundaries crossed: <where>
-- Top abuse cases: <2–5>
+- Agentic pass: <not triggered | run, with the trigger and one result per layer 1–7>
+- Top abuse cases: <2–5, plus up to 5 from the agentic pass; each with STRIDE letters, layers if agentic, impact, likelihood>
 - Mitigations → carried as acceptance criteria: <AC references above>
-- Security escalation: yes/no <auth, money, PII, crypto ⇒ security engineer named here>
+- Security escalation: yes/no <auth, money, PII, crypto, or an agent acting without confirmation ⇒ security engineer named here>
 
 ## Risks & open questions
 

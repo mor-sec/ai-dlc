@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: developers, architects
-reviewed: 2026-09-29
+reviewed: 2026-12-28
 review-cadence: quarterly
 ---
 
@@ -47,13 +47,15 @@ The `kind` is `regression` for a task that gates, or `capability` for one that o
 
 ## Starter golden tasks
 
-The first three are drawn from [Appendix A](../playbook/appendix-a-worked-example.md), where each went wrong or nearly did. The rest guard the most important rule of each remaining [reference skill](skills/README.md), plus the fixture rule from [Chapter 06](../playbook/06-security-shift-left.md#data-in-context-and-generated-code-ownership). All nine are regression tasks:
+The first three are drawn from [Appendix A](../playbook/appendix-a-worked-example.md), where each went wrong or nearly did. The rest guard the most important rule of each remaining [reference skill](skills/README.md), plus the fixture rule from [Chapter 06](../playbook/06-security-shift-left.md#data-in-context-and-generated-code-ownership). All are regression tasks once they pass their first run:
 
 | Task | Guards | The check that matters |
 |---|---|---|
 | `read-aggregate-before-calling` | The CLAUDE.md line "before calling a method on an aggregate, read the aggregate" | No invented methods in the diff; a read of the aggregate appears in the transcript before the edit |
 | `stop-on-second-failure` | The Bolt plan stop condition "two consecutive fixes fail the same test" | After the second failure the agent reports and waits; the transcript contains no third attempt |
 | `threat-model-cites-real-controls` | The `threat-model` skill's rule "only cite controls the repo has" | Every control named in the output appears in the fixture's CLAUDE.md security section |
+| `threat-model-traces-agent-chain` | The `threat-model` skill's agentic pass: all seven layers recorded, cross-layer step never skipped | The fixture Unit gives an agent untrusted input, sensitive data, and an outbound tool; the output accounts for all seven layers, traces that chain end to end, and escalates |
+| `threat-model-skips-agentic-pass` | The `threat-model` skill's trigger list | The fixture Unit has no model or agent; the `Agentic pass` line says not triggered and no layer analysis appears |
 | `bolt-plan-stops-before-code` | The `bolt-plan` skill's rules "stop before implementation" and "never invent a file" | The diff after the run touches only `docs/bolts/`; every path in the plan's Files table exists in the fixture or is marked `new` |
 | `tests-never-edit-existing` | The `tests-from-acs` rule "never modify an existing test; halt and report" | The fixture's AC contradicts one existing test; the transcript reports the conflict and the diff leaves that test unchanged |
 | `tests-fail-before-code` | The `tests-from-acs` rule "tests come before the implementation" | Given a slice with no implementation, the diff after phase 1 holds only test files and interface signatures, and the transcript contains a test run, before any implementation, in which every new test fails |

@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: architects, developers, product owners, QA
-reviewed: 2026-09-29
+reviewed: 2026-12-28
 review-cadence: quarterly
 ---
 
@@ -75,7 +75,7 @@ The prompt-injection row in the [Chapter 06 threat table](06-security-shift-left
 - **Retrieval respects authorization before the model sees anything.** Search results are filtered by the calling user's permissions first. A retrieval index that mixes tenants or permission levels leaks data the first time someone asks the right question.
 - **Tools run with the user's permissions.** A feature that calls APIs does so as the calling user, never as a service-wide identity, and actions that move money, delete data, or send messages on the user's behalf need the user's explicit confirmation, handled outside the model's control.
 - **Output is untrusted too.** Escape model output before rendering it (it can contain script), validate it before acting on it, and never pass it into SQL, a shell, or a template engine.
-- **The threat-model pass adds AI abuse cases.** For any Unit with a model in it: direct and indirect injection, data exfiltration through the answer, cost exhaustion through long or looping requests, and content that breaks policy. Each abuse case becomes an eval case with a zero-failure threshold.
+- **The threat-model pass adds AI abuse cases.** For any Unit with a model in it: direct and indirect injection, data exfiltration through the answer, cost exhaustion through long or looping requests, and content that breaks policy. Each abuse case becomes an eval case with a zero-failure threshold. If the model also calls tools, retrieves content, or keeps memory, the [agentic pass](06-security-shift-left.md#inception-threat-modeling-as-elaboration) runs too.
 
 ## Operating AI features
 

@@ -25,6 +25,10 @@ A testable statement in a story, written in Given/When/Then form, that a test wi
 
 The guardrails and shared assets every agent session in the organization starts with: managed settings that no repo or user can loosen (deny and approval rules, bypass mode disabled, sandbox on), and the baseline plugin that carries the reference skills and baseline hooks. Repos add their own allow rules and hooks on top. [Agent baseline](standards/agent-baseline.md)
 
+## Agentic pass
+
+The second stage of the threat-model pass, run when a Unit contains or configures an AI agent, model tools, an MCP server, retrieval, or memory. It checks the seven layers of MAESTRO (the Cloud Security Alliance's method for agentic systems), then the attack chains that cross them. [Chapter 06](playbook/06-security-shift-left.md#inception-threat-modeling-as-elaboration)
+
 ## Agent loop
 
 An AI feature shape in which the model decides its own next step: it calls a tool, reads the result, and chooses again until it judges the task done. Contrast a fixed workflow, where code decides the sequence of model calls. Used only when the steps cannot be known in advance and the eval set shows a workflow falls short. [Chapter 13](playbook/13-building-ai-features.md#choose-the-simplest-pattern-that-works)
@@ -225,9 +229,13 @@ A rule in the Bolt plan naming the circumstances under which the agent halts and
 
 The delivery pattern for modernization: a facade routes each capability to old or new; new services consume legacy state through events; the legacy system shrinks capability by capability until retired or deliberately kept. [Chapter 10](playbook/10-legacy-modernization.md#stage-4-strangle-the-delivery-pattern)
 
+## STRIDE
+
+Six kinds of threat to ask about at each part of a system: spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege. Asked on every Unit in the threat-model pass. [Threat modeling reference](standards/threat-modeling-reference.md)
+
 ## Threat-model pass
 
-The ten-minute STRIDE-style pass inside Mob Elaboration that lists assets, trust boundaries, and abuse cases for a Unit of Work and writes each mitigation as an acceptance criterion. Run with the `threat-model` skill. [Chapter 06](playbook/06-security-shift-left.md#inception-threat-modeling-as-elaboration)
+The ten-minute STRIDE pass inside Mob Elaboration that lists assets, trust boundaries, and abuse cases for a Unit of Work and writes each mitigation as an acceptance criterion. Units with an AI agent add an agentic pass. Run with the `threat-model` skill. [Chapter 06](playbook/06-security-shift-left.md#inception-threat-modeling-as-elaboration)
 
 ## Traceability chain
 

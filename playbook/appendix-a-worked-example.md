@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: developers, product owners, engineering leaders
-reviewed: 2026-09-02
+reviewed: 2026-12-28
 review-cadence: quarterly
 ---
 
@@ -33,11 +33,12 @@ Sam runs the `threat-model` skill against the draft. Marcus reviews on the share
 
 - Assets touched: stored card token (PCI scope), Payment state, order total
 - Trust boundaries crossed: customer session → checkout API; checkout → payment provider
+- Agentic pass: not triggered (no model, agent, or tool in this Unit)
 - Top abuse cases:
-  1. Replaying retry to probe whether a stolen card token is still live
-  2. Retrying after the order total changed (price-drop race)
-  3. Retry of a payment the caller does not own (IDOR on payment id)
-- Mitigations → carried as acceptance criteria: AC4 (rate limit), AC3 (total recheck), AC2 (ownership)
+  1. [S, I] Replaying retry to probe whether a stolen card token is still live (impact high, likelihood medium)
+  2. [S, E] Retry of a payment the caller does not own, an IDOR on payment id (impact high, likelihood medium)
+  3. [T] Retrying after the order total changed, a price-drop race (impact medium, likelihood medium)
+- Mitigations → carried as acceptance criteria: AC4 (rate limit), AC2 (ownership), AC3 (total recheck)
 - Security escalation: yes — money movement. Reviewer at merge gate: Marcus
 ```
 
