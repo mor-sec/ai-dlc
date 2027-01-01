@@ -1,6 +1,6 @@
 # The AI-DLC Playbook
 
-**A practical playbook for AI-driven development, based on AWS's AI-Driven Development Lifecycle (AI-DLC).**
+**An independent, practical playbook for teams using AI-DLC (AI-Driven Development Lifecycle), the method AWS introduced in 2025.** Not affiliated with or endorsed by AWS.
 
 This playbook equips teams to rapidly prototype and build fullstack enterprise applications with AI as an active collaborator — not a code-completion sidekick. It covers the methodology, tooling, architecture, security, DevOps, documentation standards, legacy modernization, and the learning paths a team needs to succeed.
 
@@ -15,7 +15,7 @@ This playbook equips teams to rapidly prototype and build fullstack enterprise a
 
 ## Core ideas in one paragraph
 
-AI-DLC replaces the traditional SDLC's human-does-everything model with a loop where **AI orchestrates and generates, humans validate and decide**. Epics become **Units of Work**; sprints become **Bolts** (hours-to-days cycles); teams shrink to **AI Pods** of 2–3 developers working mob-style with agents. Security shifts left into elaboration. DevOps is automated with risk-based gates. Documentation is markdown, written as code, versioned in git. Architecture follows Domain-Driven Design and event-driven patterns because clear boundaries and explicit contracts are exactly what make AI agents effective.
+AI-DLC replaces the traditional SDLC's human-does-everything model with a loop where **AI orchestrates and generates, humans validate and decide**. Epics become **Units of Work**; sprints become **Bolts** (hours-to-days cycles); teams shrink to **AI Pods**, two or three developers who share the work with agents. Security shifts left into elaboration. DevOps is automated with risk-based gates. Documentation is markdown, written as code, versioned in git. Architecture follows Domain-Driven Design and event-driven patterns because clear boundaries and explicit contracts are exactly what make AI agents effective.
 
 ## The playbook
 

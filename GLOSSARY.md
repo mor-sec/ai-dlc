@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: everyone, including agents
-reviewed: 2026-10-25
+reviewed: 2026-12-28
 review-cadence: quarterly
 ---
 
@@ -47,7 +47,7 @@ The declared level at which an agent run operates: 0, interactive with a pod mem
 
 ## Bolt
 
-An intense execution cycle measured in hours to days that takes one Unit of Work, or a slice of one, from approved plan to reviewed, tested, deployable code. Replaces the two-week sprint. Identified by a Bolt id (`B-YYYY-MM-DD-a`) in Jira and in the committed Bolt plan. [Chapter 01](playbook/01-ai-dlc-methodology.md#the-vocabulary)
+One short build cycle, finished the same day or within a few days, that takes one Unit of Work, or a slice of one, from approved plan to reviewed, tested, deployable code. Replaces the two-week sprint. Identified by a Bolt id (`B-YYYY-MM-DD-a`) in Jira and in the committed Bolt plan. [Chapter 01](playbook/01-ai-dlc-methodology.md#the-vocabulary)
 
 ## Bolt plan
 
@@ -219,7 +219,7 @@ The standing instructions an agent loads every session, held in the repo's `CLAU
 
 ## Steering eval
 
-A golden task that tests whether a specific steering line or skill still steers: a realistic prompt, checks on the transcript and diff, an optional fixture, and the line it guards, run cold as several trials. Regression tasks gate steering and model changes; capability tasks only report until they graduate. Not the same as an eval set, which tests a product feature. [Steering evals](standards/steering-evals.md)
+A golden task that tests whether a specific steering line or skill still steers: a realistic prompt, checks on the transcript and diff, an optional fixture, and the line it guards, run cold as several trials. Regression tasks gate steering and model changes; capability tasks only report until they become regression tasks. Not the same as an eval set, which tests a product feature. [Steering evals](standards/steering-evals.md)
 
 ## Stop condition
 
