@@ -1,8 +1,8 @@
 # 0029 — Recommend verification loops where an independent oracle exists, with people reviewing every merge
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2027-01-01
-- **Deciders:** Playbook maintainers
+- **Deciders:** Playbook maintainers (Stephen Morleys)
 - **Unit of Work:** none; drafted in a project thread on 2027-01-01
 
 ## Context

@@ -1,8 +1,8 @@
 # 0031 — Check the intent before elaboration and the result after release
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2027-01-01
-- **Deciders:** Playbook maintainers
+- **Deciders:** Playbook maintainers (Stephen Morleys)
 - **Unit of Work:** none; drafted in a project thread on 2027-01-01
 
 ## Context
