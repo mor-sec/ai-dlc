@@ -4,6 +4,7 @@ Skills the playbook prescribes, in Claude Code's native layout: one folder per s
 
 | Skill | Does | Used in |
 |---|---|---|
+| [`unit-of-work`](unit-of-work/SKILL.md) | Turns a business intent into a draft Unit of Work: runs the intent check first, then drafts stories, testable criteria, and the questions a person must answer | [Chapter 01](../../playbook/01-ai-dlc-methodology.md#phase-1-inception), [Unit of Work template](../unit-of-work-template.md) |
 | [`threat-model`](threat-model/SKILL.md) | Drafts the threat-model summary of a Unit of Work during Mob Elaboration: STRIDE on every Unit, an agentic pass based on MAESTRO when it has an AI agent, mitigations as acceptance criteria | [Chapter 06](../../playbook/06-security-shift-left.md), [Appendix A](../../playbook/appendix-a-worked-example.md) |
 | [`bolt-plan`](bolt-plan/SKILL.md) | Produces the Bolt plan from a Unit of Work at the plan gate, reading domain docs and ADRs first; stops before implementation | [Chapter 02](../../playbook/02-ways-of-working.md#a-day-inside-a-bolt), [Bolt plan template](../bolt-plan-template.md) |
 | [`tests-from-acs`](tests-from-acs/SKILL.md) | Writes tests from acceptance criteria before the implementation, each naming the failure it catches and failing for that reason; after implementation, runs the mutation check | [Chapter 02](../../playbook/02-ways-of-working.md#testing-under-ai-dlc), [Test review checklist](../test-review-checklist.md) |

@@ -32,7 +32,7 @@ Details and the pace rules: [Chapter 02](playbook/02-ways-of-working.md#the-week
 
 | Gate | Who decides | Artifact or tool |
 |---|---|---|
-| Unit of Work approval | Product and pod | [Unit of Work template](standards/unit-of-work-template.md), with the [`threat-model`](standards/skills/threat-model/SKILL.md) skill |
+| Unit of Work approval | Product and pod | [Unit of Work template](standards/unit-of-work-template.md), drafted by the [`unit-of-work`](standards/skills/unit-of-work/SKILL.md) skill, with the [`threat-model`](standards/skills/threat-model/SKILL.md) skill |
 | Bolt plan approval | Pod | [Bolt plan template](standards/bolt-plan-template.md), drafted by the [`bolt-plan`](standards/skills/bolt-plan/SKILL.md) skill |
 | Continuous review | Navigator | [Test review checklist](standards/test-review-checklist.md); tests from the [`tests-from-acs`](standards/skills/tests-from-acs/SKILL.md) skill |
 | Merge | Reviewer, QA, and CI | The [reference pipeline](playbook/07-devops-automation.md#the-reference-pipeline-github-actions): scans, mutation, AC mapping, evals for AI features |

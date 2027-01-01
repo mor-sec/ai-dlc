@@ -110,7 +110,7 @@ flowchart LR
 
 #### Before elaboration: the intent check
 
-Mob Elaboration costs a room of people half a morning, so an idea earns its place first. The product owner answers five questions in a few lines. An agent can draft the answers from a conversation, a ticket, or an incident; the product owner decides.
+Mob Elaboration costs a room of people half a morning, so an idea earns its place first. The product owner answers five questions in a few lines. An agent can draft the answers from a conversation, a ticket, or an incident, and the [`unit-of-work` skill](../standards/skills/unit-of-work/SKILL.md) does so before it writes any story; the product owner decides.
 
 1. **Who has this problem, and how do we know?** Evidence, such as tickets, lost sales, or an observed user, not a belief.
 2. **What will be different if it works?** One measure, its value today, and where it should go.

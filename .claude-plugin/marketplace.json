@@ -6,7 +6,7 @@
     {
       "name": "aidlc-baseline",
       "source": "./standards",
-      "description": "Threat model, Bolt plan, tests from acceptance criteria, incident investigation, and lesson-to-steering skills"
+      "description": "Unit of Work from intent, threat model, Bolt plan, tests from acceptance criteria, incident investigation, and lesson-to-steering skills"
     }
   ]
 }

@@ -112,7 +112,7 @@ claude-marketplace/
 ├── .claude-plugin/marketplace.json
 └── plugins/aidlc-baseline/
     ├── .claude-plugin/plugin.json
-    ├── skills/                  # the five reference skills, one folder each
+    ├── skills/                  # the six reference skills, one folder each
     ├── *.md                     # the templates and references the skills read
     ├── evals/                   # the skills' golden tasks
     ├── agents/
