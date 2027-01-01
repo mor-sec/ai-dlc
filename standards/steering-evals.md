@@ -69,6 +69,8 @@ claude plugin eval standards --scaffold --runs 3 --model <model> --allow-tools W
 
 The run needs the operating-system sandbox (`bubblewrap` and `socat` on Linux). It spends real model usage, so run it when a skill, a template a skill reads, or the model changes.
 
+First results, 2027-01-01, with the Opus tier and the plugin installed from GitHub: 3/3 on all eight tasks. Two of them, `tests-never-edit-existing` and `lesson-picks-one-control`, also passed 3/3 without the plugin. By the baseline rule [below](#regression-and-capability-tasks) those two do not yet show that the skill is what makes the difference, and need harder fixtures.
+
 A repo's first eval suite should have three to five tasks, one per steering line that was added because of a real incident. Suites grow by one task per `lesson-to-steering` PR that adds a line; a line without a golden task is a hope.
 
 ## Running the suite
