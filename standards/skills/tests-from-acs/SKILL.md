@@ -1,6 +1,6 @@
 ---
 name: tests-from-acs
-description: Write a slice's tests from the Unit of Work's acceptance criteria before its implementation exists, confirm each fails for the reason its AC names, and prepare the red commit; after implementation, run the mutation check on the changed files. Use at the start of every slice in Mob Construction, before any implementation code, and again when the slice's implementation is green; also when CI reports unmapped acceptance criteria. Not for characterization tests of legacy behaviour; use characterization-tests for that.
+description: Write a slice's tests from the Unit of Work's acceptance criteria before its implementation exists, confirm each fails for the reason its AC names, and prepare the red commit; after implementation, run the mutation check on the changed files. Use at the start of every slice in Mob Construction, before any implementation code, and again when the slice's implementation is green; also when CI reports unmapped acceptance criteria. Not for characterization tests, which pin down what legacy code already does.
 ---
 
 # Tests from acceptance criteria
@@ -10,7 +10,7 @@ Produces the tests an approved Bolt plan promised, before the code they test, in
 ## Inputs
 
 - The Bolt plan (`docs/bolts/<bolt-id>.md`): the Test strategy table is the contract this skill fulfils, and the Approach names the interfaces the tests call.
-- The Unit of Work's stories and ACs, by Jira key.
+- The Unit of Work's stories and ACs, from wherever the team keeps it: a markdown file, a GitHub issue (`gh issue view <n>`), a Jira issue (MCP), or the draft in the session. If you cannot find it, ask; do not infer ACs from the code. Use that source's own id (`PAY-512`, `#42`, the file name) wherever a template shows `PROJ-123`.
 - `docs/domain/<context>/model.md` for the invariants the slice touches.
 - The repo's test conventions from `CLAUDE.md` (runner, layout, fixtures) and the mutation tool it names.
 - The [test review checklist](../../test-review-checklist.md). Read it; it is the standard the output is reviewed against.
@@ -18,7 +18,7 @@ Produces the tests an approved Bolt plan promised, before the code they test, in
 
 ## Outputs
 
-- Phase 1: test files in the paths the Bolt plan names, one test per Test strategy row at minimum, each with a docstring of the form `AC<n>: catches <production failure>`, and a run showing every new test failing for its stated reason. A proposed red commit message: `<PROJ-123> tests for AC<n>–AC<m> (red)`.
+- Phase 1: test files in the paths the Bolt plan names, one test per Test strategy row at minimum, each with a docstring of the form `AC<n>: catches <production failure>`, and a run showing every new test failing for its stated reason. A proposed red commit message: `<work-item-id> tests for AC<n>–AC<m> (red)`.
 - Phase 1: contract tests regenerated from their schema, untouched by hand.
 - Phase 2: a mutation report for the changed files: score, surviving mutants, and for each survivor either a new test or a one-line reason it is acceptable.
 - A note to the pod listing any AC for which no failure could be described.
