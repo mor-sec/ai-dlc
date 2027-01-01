@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: architects, engineering leaders
-reviewed: 2026-09-18
+reviewed: 2027-01-01
 review-cadence: quarterly
 ---
 
@@ -44,6 +44,18 @@ Two distinct playbooks:
 - **Parallel run** for anything financial or compliance-relevant: old and new compute side-by-side on production inputs; diff the outputs until divergence is zero-or-explained for an agreed period. Non-negotiable for money paths.
 - Every discrepancy is a discovered business rule → back into the Stage-1 corpus.
 
+### Running old and new side by side
+
+A parallel run is only as good as its comparison. These rules apply to any migration with a live predecessor, and they supply the outer half of a [verification loop](03-tooling-strategy.md#verification-loops) when agents do the fixing:
+
+- **The old system keeps serving.** The new one receives a copy of the request, and its answer is compared and discarded until the exit criteria are met.
+- **Side effects happen once.** The new path never charges, emails, or writes to a shared store. Record what the old path got back from each dependency and replay it to the new one. Replay also removes randomness, so a difference that remains is a real one.
+- **Compare each stage, not just the answer.** The first stage that disagrees says where to look. Comparing only final outputs hides faults that cancel out and gives an agent nowhere to start.
+- **Match exactly by default.** Each tolerance is listed with its reason, because a tolerance added to quiet a noisy report also hides faults.
+- **Record where a difference is, not what it says.** Stage, field, position, and lengths are usually enough to group faults and reproduce them with synthetic data. That keeps restricted values out of agent context ([Chapter 06](06-security-shift-left.md#data-in-context-and-generated-code-ownership)).
+- **Expect faults to hide behind each other.** Fixing an early-stage difference exposes later ones, so the match rate can fall after a correct fix.
+- **Keep up with a moving original.** If the old system still takes changes, CI fails any change to it that has no matching change in the new one or a stated exemption.
+
 ## Stage 4: Strangle (the delivery pattern)
 
 Cut over incrementally with the [strangler fig](https://martinfowler.com/bliki/StranglerFigApplication.html) pattern, using the event backbone from [Chapter 04](04-architecture.md):
@@ -69,6 +81,7 @@ flowchart LR
 - **Transpile-and-declare-victory.** Mechanically converted "JOBOL" (COBOL idioms in Java syntax) without Bolt-hardening becomes new legacy on day one, now with no veterans who understand *either* form.
 - **Modernizing without the comprehension corpus.** Skipping Stage 1 because "we're rewriting anyway" — you can't verify what you never captured, and you'll rediscover the missing rules in production, one incident at a time.
 - **Trusting the transform's tests.** Tests generated *from the new code* prove the new code agrees with itself. Characterization tests come from the *old* behavior.
+- **Reading the test pass rate as parity.** A ported suite can be almost entirely green while production inputs still come out different, especially if assertions were loosened on the way across. [Compare ported tests with their originals](../standards/test-review-checklist.md#when-tests-are-ported), and let the parallel run decide.
 - **Letting dispositions rot.** A wrap-and-retain decision from 2026 deserves re-evaluation when the change-rate shifts; re-read the ADRs yearly.
 
 ## Tips & tricks
@@ -82,4 +95,5 @@ flowchart LR
 
 - [AWS Transform for mainframe](https://aws.amazon.com/transform/mainframe/) · [Amazon Q Developer: Transform](https://aws.amazon.com/q/developer/transform/) · [AWS mainframe modernization guide (2026)](https://repost.aws/articles/ARue7jnmK4RUSaQH0NkZ4wng/mainframe-modernization-with-aws-a-complete-guide-for-2026)
 - Feathers, *Working Effectively with Legacy Code*; Fowler, [Strangler Fig](https://martinfowler.com/bliki/StranglerFigApplication.html)
+- Decision: [ADR 0029 — Verification loops](../docs/adr/0029-verification-loops-where-an-oracle-exists.md) · Template: [Loop charter](../standards/loop-charter-template.md), which also holds the published migration case behind the side-by-side rules
 - Previous: [Chapter 09 — Documentation](09-documentation-standards.md) · Next: [Chapter 11 — Learning Paths](11-learning-paths.md)
