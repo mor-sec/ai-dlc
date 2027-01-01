@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: everyone new to AI-DLC, including leaders and product owners who will not read every chapter
-reviewed: 2026-09-29
+reviewed: 2027-01-01
 review-cadence: quarterly
 ---
 
@@ -47,6 +47,7 @@ Why the gates are the method: [Chapter 01](playbook/01-ai-dlc-methodology.md#the
 | Recording a decision | [ADR template](standards/adr-template.md) |
 | Writing a skill | [Skill template](standards/skill-template.md) and the [reference skills](standards/skills/README.md) |
 | Changing steering or a model tier | [Steering evals](standards/steering-evals.md) and the [model selection reference](standards/model-selection.md) |
+| Running agents in a [verification loop](playbook/03-tooling-strategy.md#verification-loops) | [Loop charter](standards/loop-charter-template.md) |
 | After an incident | [Post-incident review](standards/post-incident-review-template.md), then [`lesson-to-steering`](standards/skills/lesson-to-steering/SKILL.md) |
 | Starting a pilot | [Pilot charter](standards/pilot-charter-template.md) |
 | Starting a community of practice | [Community charter](standards/community-of-practice-charter-template.md) and the [FAQ template](standards/faq-template.md) |
