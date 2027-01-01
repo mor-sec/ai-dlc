@@ -11,11 +11,12 @@ AI-DLC on one page: what happens, when, which artifact to use, and where to read
 
 ## The loop
 
-1. **Intent** from the business becomes a **Unit of Work** in Mob Elaboration, drafted by the agent and decided by people ([Chapter 01](playbook/01-ai-dlc-methodology.md#phase-1-inception)).
+1. **Intent** from the business passes a short [intent check](playbook/01-ai-dlc-methodology.md#before-elaboration-the-intent-check), then becomes a **Unit of Work** in Mob Elaboration, drafted by the agent and decided by people ([Chapter 01](playbook/01-ai-dlc-methodology.md#phase-1-inception)).
 2. A **Bolt** starts with a plan the pod approves before anything is generated ([Chapter 02](playbook/02-ways-of-working.md#a-day-inside-a-bolt)).
 3. In **Mob Construction** the agent writes code, tests, and IaC in slices while the Navigator reviews each one. When the plan allows, up to three agents build independent lanes at once ([fan-out](playbook/02-ways-of-working.md#fan-out-inside-a-bolt)).
 4. The change deploys through **risk-based gates**: routine changes flow, material ones wait for a named approver ([Chapter 07](playbook/07-devops-automation.md#risk-based-gating)).
 5. Lessons from the week, from incidents, and from production go back into **steering** ([Chapter 03](playbook/03-tooling-strategy.md#the-context-engineering-hierarchy)).
+6. On an agreed date, a **[result check](playbook/01-ai-dlc-methodology.md#after-release-the-result-check)** asks whether the Unit achieved what its intent said.
 
 ## The week
 
@@ -44,6 +45,7 @@ Why the gates are the method: [Chapter 01](playbook/01-ai-dlc-methodology.md#the
 | Moment | Use |
 |---|---|
 | Setting up a repo | [CLAUDE.md template](standards/claude-md-template.md); what the [agent baseline](standards/agent-baseline.md) already provides and what the repo adds |
+| Deciding whether an idea is worth elaborating | The intent check in the [Unit of Work template](standards/unit-of-work-template.md) |
 | Recording a decision | [ADR template](standards/adr-template.md) |
 | Writing a skill | [Skill template](standards/skill-template.md) and the [reference skills](standards/skills/README.md) |
 | Changing steering or a model tier | [Steering evals](standards/steering-evals.md) and the [model selection reference](standards/model-selection.md) |
@@ -52,6 +54,8 @@ Why the gates are the method: [Chapter 01](playbook/01-ai-dlc-methodology.md#the
 | Starting a pilot | [Pilot charter](standards/pilot-charter-template.md) |
 | Starting a community of practice | [Community charter](standards/community-of-practice-charter-template.md) and the [FAQ template](standards/faq-template.md) |
 | Reporting numbers | [Metrics reference](standards/metrics-reference.md) |
+| Finding out why token spend is high | [Token efficiency reference](standards/token-efficiency.md#a-fifteen-minute-check) |
+| Answering "don't most AI projects fail?" | [AI failure reference](standards/ai-failure-reference.md) |
 | Instrumenting a service or an agent, or giving the agent observability access | [Observability stack reference](standards/observability-stack.md) |
 
 ## Rules that do not bend

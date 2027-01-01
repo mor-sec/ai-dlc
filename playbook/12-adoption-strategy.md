@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: engineering leaders, champions, community of practice coordinators
-reviewed: 2026-09-29
+reviewed: 2027-01-01
 review-cadence: quarterly
 ---
 
@@ -44,6 +44,17 @@ flowchart LR
 ```
 
 The loop at the end matters most. Each quarter's evidence is what buys the next quarter's scope. Buy-in is never finished; it is renewed with results.
+
+## Why AI initiatives fail
+
+Most of the causes that studies report have little to do with the model. They fall into four groups, and each has a control in this playbook:
+
+1. **Before the work:** the problem was misunderstood, the value was never stated, or the data was missing. The [intent check](01-ai-dlc-methodology.md#before-elaboration-the-intent-check) asks about all three.
+2. **During the work:** change arrives faster than people can review it, and quality drops. The [validation gates](01-ai-dlc-methodology.md#the-validation-gates) and the [review budget](02-ways-of-working.md#sustainable-pace) hold the pace to what can be checked.
+3. **After the work:** nobody looked at whether it helped. The [result check](01-ai-dlc-methodology.md#after-release-the-result-check) does.
+4. **Around the work:** there was no pipeline to deploy on, no limit on cost, or no plan for what follows a successful pilot. The [pilot charter](../standards/pilot-charter-template.md) settles these before the start.
+
+Read the list with the sponsor before the charter is signed, and ask which cause is most likely here. The answer usually names the first risk to work on. The sources, an early sign for each cause, and guidance on quoting failure rates accurately are in the [AI failure reference](../standards/ai-failure-reference.md).
 
 ## Innovating deliberately
 
@@ -238,6 +249,7 @@ The pilot quarter then runs its course, and the quarterly review against the cha
 - **The Center of Excellence gate.** A central team that must approve every pod's steering, tools, or experiments. It becomes the bottleneck, then the enemy, then routed around.
 - **Selling the tool instead of the outcome.** Stakeholders asked to buy "Claude Code" or "agents" rather than lead time, quality, and a controlled risk. When the tool changes, the buy-in goes with it.
 - **The champion who was volunteered.** Champions appointed by their manager without interest, or without the time budget. They go through the motions and quietly signal to their team that nobody means it.
+- **The pilot with nowhere to go.** It meets every criterion, and then waits two quarters because nobody had agreed who would fund or run what came next. Name both in the charter.
 - **Hiding the bad weeks.** Digests and updates that only report wins. The first failure that leaks out, and one will, discredits everything reported before it. [Appendix C](appendix-c-a-bolt-that-fails.md) shows a failed Bolt written up for guild hour.
 - **Innovation without a register.** Individuals trying new agents and models privately. Nobody learns from it, and the experiments that do work arrive as unreviewed tool sprawl.
 - **Skipping the people who are not in the room.** HR, works councils, PMO, and adjacent functions hearing about pods from rumor. Late consultation turns neutral stakeholders into blockers.
@@ -257,6 +269,7 @@ The pilot quarter then runs its course, and the quarterly review against the cha
 
 - Templates: [Pilot charter](../standards/pilot-charter-template.md) · [Community of practice charter](../standards/community-of-practice-charter-template.md) · [FAQ](../standards/faq-template.md)
 - Decision: [ADR 0006 — Adopt AI-DLC through evidence-led pilots and a community of practice](../docs/adr/0006-adoption-through-community-of-practice.md)
+- Evidence: [AI failure reference](../standards/ai-failure-reference.md) · [ADR 0031 — Intent and result checks](../docs/adr/0031-check-the-intent-before-elaboration-and-the-result-after-release.md)
 - Etienne Wenger, Richard McDermott, William Snyder, *Cultivating Communities of Practice* (Harvard Business School Press, 2002)
 - John Kotter, *Leading Change* (Harvard Business Review Press, 1996)
 - Everett Rogers, *Diffusion of Innovations*, 5th edition (Free Press, 2003)

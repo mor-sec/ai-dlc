@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: engineering leaders, executive sponsors
-reviewed: 2026-09-18
+reviewed: 2027-01-01
 review-cadence: quarterly
 ---
 
@@ -43,6 +43,17 @@ Include at least one respected skeptic across the pilot pods.
 - Out of scope: <payments core, production data classes, anything with high blast radius>
 - Why this scope is low blast radius and still real work: <one paragraph>
 
+## Readiness
+
+Each line is true before the pilot starts, or has an owner and a date. A "no" with
+neither moves the start.
+
+- [ ] The pod can deploy to production through a pipeline today: <link>
+- [ ] Automated tests run on every PR, in <minutes>
+- [ ] The data the first Units need is available, and its use is approved by <name>
+- [ ] Reviewers have protected time: <hours per day>
+- [ ] Token use is recorded per pod and per Unit: <dashboard>
+
 ## Baseline (captured before the pilot starts)
 
 Per standards/metrics-reference.md, "The pilot baseline", for <team>'s previous quarter:
@@ -69,8 +80,8 @@ Stated as thresholds against the baseline, agreed before the start. Three to fiv
 | S5 | People can repeat it | <each pod member completes a solo Bolt> | Pod journal |
 
 **Stop criteria:** conditions under which the sponsor pauses the pilot early, for example
-a security incident attributable to agent access, or change failure rate above
-<threshold> for two consecutive weeks.
+a security incident attributable to agent access, change failure rate above
+<threshold> for two consecutive weeks, or spend above the cost ceiling.
 
 ## Budget
 
@@ -80,6 +91,7 @@ a security incident attributable to agent access, or change failure rate above
 | Seats and licenses | | |
 | Enablement time | 20% of pilot capacity | Steering, skills, journals, community rituals |
 | Platform pod (Wave 2) | <people × weeks> | |
+| **Cost ceiling** | <total for the quarter> | Reaching it pauses the pilot for a decision |
 
 ## Guardrails
 
@@ -104,6 +116,14 @@ Open Bolt slots: <day, time, how to book>. Guild hour: <day, time>.
 At the review date the program owner reports each success criterion as met, not met, or
 inconclusive, with the numbers, in writing, and recommends one of: scale (name next
 quarter's seeded pods), extend (one more quarter, with the reason), or stop.
+
+## Path after the pilot
+
+Agreed now, while nobody knows the result.
+
+- If it succeeds: <who funds the next quarter, from which budget>
+- Who runs what the pilot built: <team that accepted it>
+- If it stops: <what is removed, what is kept, who tells the teams>
 
 ## Signatures
 

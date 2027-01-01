@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: architects, developers
-reviewed: 2026-11-03
+reviewed: 2027-01-01
 review-cadence: quarterly
 ---
 
@@ -77,6 +77,18 @@ Code rolls back in a minute; data does not roll back at all. Migrations are alre
 - **Post-mortems feed steering:** every incident ends with the [Chapter 06](06-security-shift-left.md) question generalized — what steering line, test template, alert, or module change makes this class of incident impossible? The [`lesson-to-steering` skill](../standards/skills/lesson-to-steering/SKILL.md) turns the answer into a draft PR; the [post-incident review template](../standards/post-incident-review-template.md) is where the question is asked.
 - **Cost is an operational signal:** agents watch for cost anomalies (a favorite failure mode of generated IaC is an oversized default); budgets are alerts, not spreadsheets. Token spend per pod is baselined and alerted the same way — a spend spike usually means an agent looping or a Unit of Work sliced too large, both worth catching same-day ([Chapter 03](03-tooling-strategy.md#unit-economics-cost-per-validated-unit-of-work)).
 
+### From a production signal to the next Unit
+
+Lessons from production reach the next Inception only if something carries them there. Detection stays in code, because a fixed rule fires the same way every time and costs nothing to run. The agent is called only after the rule has fired, and the size of the breach sets what it may do:
+
+| Level | Example trigger | What the agent may do |
+|---|---|---|
+| **Note** | A measure leaves its normal range once | Nothing. The event is logged |
+| **Investigate** | It stays outside for a set period | Read logs, metrics, and recent changes, then draft an intent with the evidence |
+| **Act** | It breaches an SLO or a severe limit | Run a pre-approved runbook, such as rolling back the last deploy, and page a person |
+
+The thresholds and levels live in version control and change by PR. A drafted intent goes to the product owner for the same [intent check](01-ai-dlc-methodology.md#before-elaboration-the-intent-check) as any other idea, and a dismissed one is used to tune the threshold. Start with one measure whose normal range is well known, such as the error rate after a deploy. Investigation runs are [Level 1](03-tooling-strategy.md#agent-autonomy-levels), with the same caps as any unattended run.
+
 ## Observability requirements
 
 Non-negotiables for AI-built, event-driven systems:
@@ -107,5 +119,6 @@ OpenTelemetry is the contract; the backend is configuration. The current backend
 ## References
 
 - Decisions: [ADR 0013 — NFRs as acceptance criteria](../docs/adr/0013-non-functional-requirements-as-acceptance-criteria.md) · [ADR 0015 — Expand/contract migrations](../docs/adr/0015-expand-contract-migrations.md) · [ADR 0022 — Tests first, with a test-integrity check](../docs/adr/0022-tests-first-with-a-test-integrity-check.md) · [ADR 0027 — OpenTelemetry contract, CloudWatch Omni default](../docs/adr/0027-opentelemetry-contract-and-cloudwatch-omni-default-backend.md)
+- Decision: [ADR 0031 — Intent and result checks](../docs/adr/0031-check-the-intent-before-elaboration-and-the-result-after-release.md), which includes signals that draft intents
 - [DORA research](https://dora.dev) · [OpenTelemetry](https://opentelemetry.io) · Accelerate (Forsgren, Humble, Kim)
 - Previous: [Chapter 06 — Security](06-security-shift-left.md) · Next: [Chapter 08 — GitHub + Jira](08-github-jira.md)

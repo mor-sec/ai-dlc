@@ -108,6 +108,20 @@ flowchart LR
 
 **Goal:** turn business intent into validated Units of Work.
 
+#### Before elaboration: the intent check
+
+Mob Elaboration costs a room of people half a morning, so an idea earns its place first. The product owner answers five questions in a few lines. An agent can draft the answers from a conversation, a ticket, or an incident; the product owner decides.
+
+1. **Who has this problem, and how do we know?** Evidence, such as tickets, lost sales, or an observed user, not a belief.
+2. **What will be different if it works?** One measure, its value today, and where it should go.
+3. **Is software the answer, and does it need AI?** A policy change or a deleted step may be cheaper. An intent that names a tool instead of an outcome goes back.
+4. **Is the data available, and are we allowed to use it?** "Later" counts as no.
+5. **What would make us stop?** The finding, cost, or date at which the idea is dropped.
+
+The product owner then accepts the idea for elaboration, sends the uncertain part to a [prototype](05-rapid-prototyping.md), or closes it with a reason. Closing is a good result: it is the cheapest point at which to be wrong. The causes of failure this addresses are in the [AI failure reference](../standards/ai-failure-reference.md).
+
+#### Mob Elaboration
+
 The pod, product owner, and QA meet in **Mob Elaboration**. The AI's role is to be the tireless analyst: it drafts requirements from the stated intent, generates the clarifying questions humans forget to ask ("what happens when the payment provider times out mid-refund?"), proposes a decomposition into Units of Work, and flags risks and cross-cutting concerns — including security, which enters *here*, not at review time ([Chapter 06](06-security-shift-left.md)).
 
 Humans do what only humans can: decide what the business actually wants, resolve ambiguity, and reject plausible-sounding requirements that are wrong.
@@ -135,6 +149,12 @@ Key disciplines:
 
 AI-generated IaC deploys through CI/CD with **risk-based gates**: low-risk changes ship once the checks pass; schema migrations, auth changes, and public API changes wait for a named approver ([Chapter 07](07-devops-automation.md)). In production, agents do first-line incident investigation — correlating alerts, logs, and recent deploys into a hypothesis a human confirms. Operational insights feed back into the next Inception.
 
+#### After release: the result check
+
+Deployment proves that the software runs, not that it was worth building. Each Unit therefore names a date, usually two to eight weeks after release, when its owner compares the intent's measure with what happened and records **met**, **not met**, or **unknown**. The pod then keeps the feature, changes it through a new intent, or removes it. "Unknown" usually means that nobody instrumented the measure, which is itself a lesson for the next Unit.
+
+Production can also start the loop without waiting for a person to notice: [Chapter 07](07-devops-automation.md#from-a-production-signal-to-the-next-unit) describes how a signal becomes a draft intent.
+
 ## The validation gates
 
 The gates are the methodology. Remove them and you have autopilot, not AI-DLC.
@@ -152,6 +172,7 @@ The gates are the methodology. Remove them and you have autopilot, not AI-DLC.
 - **"AI-assisted Scrum."** Keeping two-week sprints and story-point poker while adding Copilot. You get 10% gains and conclude AI is overhyped.
 - **The 5,000-line PR.** An agent free-ran for a day and someone now has to review a novel. Nobody reviews it properly. Enforce plan gates and small Bolts.
 - **Skipping Mob Elaboration** because "the ticket is clear." Agents amplify ambiguity into confidently wrong systems. The cheapest place to fix a misunderstanding is before generation.
+- **Shipped and forgotten.** Every Unit is done on time and nobody can say which ones helped. Without result checks, a pod gets faster at building things and no better at choosing them.
 - **Rubber-stamp validation.** If humans approve everything without reading, gates are theater. Track review depth (comments per review, defects caught at gate vs. in production).
 - **Measuring lines of code.** Throughput of *validated Units of Work* is the metric. LOC is now nearly free and therefore meaningless.
 
@@ -166,6 +187,7 @@ The gates are the methodology. Remove them and you have autopilot, not AI-DLC.
 ## References
 
 - [AWS: AI-Driven Development Lifecycle for Financial Services](https://aws.amazon.com/blogs/industries/ai-driven-development-lifecycle-for-financial-services/)
+- Anthropic: [The AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook), a source for recorded intent and production signals · [ADR 0031 — Intent and result checks](../docs/adr/0031-check-the-intent-before-elaboration-and-the-result-after-release.md)
 - [IBM Think: AI-DLC explained](https://www.ibm.com/think/topics/ai-dlc)
 - Decisions: [ADR 0026 — A software factory for maintaining this repo](../docs/adr/0026-software-factory-for-maintaining-this-repo.md) · [ADR 0029 — Verification loops](../docs/adr/0029-verification-loops-where-an-oracle-exists.md)
 - Next: [Chapter 02 — Ways of Working](02-ways-of-working.md) · To see the whole loop with every artifact filled in: [Appendix A — Worked Example](appendix-a-worked-example.md)

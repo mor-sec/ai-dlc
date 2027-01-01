@@ -133,6 +133,10 @@ A small slice a developer writes themselves in Friday learning time, with the ag
 
 A mechanical enforcement point in the agent's lifecycle: run a formatter after edits, block edits to protected paths, require tests before a commit completes. Hooks enforce what steering requests. [Chapter 03](playbook/03-tooling-strategy.md#hooks-and-permissions)
 
+## Intent check
+
+Five questions the product owner answers before an idea enters Mob Elaboration: who has the problem, what will change, whether software or AI is the answer, whether the data is available, and what would stop the work. Ends in accept, prototype, or close. [Chapter 01](playbook/01-ai-dlc-methodology.md#before-elaboration-the-intent-check)
+
 ## Lane
 
 One parallel strand of a fan-out Bolt: a set of files no other lane touches, the tests for them, and the agent session that builds them. Lane 0 holds what the others share (a schema, a port signature, a migration) and is reviewed before they start. Declared in the Bolt plan. [Bolt plan template](standards/bolt-plan-template.md)
@@ -201,6 +205,10 @@ The part-time pod accountability, usually shared across two or three pods, that 
 
 The commit of a slice's tests, written from its acceptance criteria before the implementation exists, after a run shows each failing for the reason its AC names. The implementation that follows must not modify them; the CI test-integrity check enforces it. [Chapter 02](playbook/02-ways-of-working.md#testing-under-ai-dlc)
 
+## Result check
+
+The dated comparison, usually two to eight weeks after release, of a Unit's stated measure with what happened. Recorded as met, not met, or unknown, and followed by a decision to keep, change, or remove. [Chapter 01](playbook/01-ai-dlc-methodology.md#after-release-the-result-check)
+
 ## Risk-based gating
 
 Classifying every change as routine, material, or critical, by path-based rules and labels, and letting the class decide where humans appear in the pipeline. Uniform caution is risk-increasing because it spends review capacity on the wrong changes. [Chapter 07](playbook/07-devops-automation.md#risk-based-gating)
@@ -248,6 +256,10 @@ Six kinds of threat to ask about at each part of a system: spoofing, tampering, 
 ## Threat-model pass
 
 The ten-minute STRIDE pass inside Mob Elaboration that lists assets, trust boundaries, and abuse cases for a Unit of Work and writes each mitigation as an acceptance criterion. Units with an AI agent add an agentic pass. Run with the `threat-model` skill. [Chapter 06](playbook/06-security-shift-left.md#inception-threat-modeling-as-elaboration)
+
+## Token tripwire
+
+The level of token use, set from the pod's own history and written in the Bolt plan, at which the Driver stops and looks for the cause. A stop condition, not a quota, and never applied to a person. [Token efficiency reference](standards/token-efficiency.md#the-token-tripwire)
 
 ## Traceability chain
 

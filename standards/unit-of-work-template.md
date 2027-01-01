@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: product owners, developers
-reviewed: 2026-12-28
+reviewed: 2027-01-01
 review-cadence: quarterly
 ---
 
@@ -21,7 +21,16 @@ A Unit of Work is **ready** when an agent could start without asking who the act
 One paragraph: what business outcome, for whom, and why now. Written by product.
 If this paragraph is ambiguous, everything downstream amplifies the ambiguity.
 
+**Intent check** (answered by product before elaboration; playbook chapter 01):
+- Who has the problem, and the evidence: <tickets, lost sales, observed users>
+- Why software, and why AI if the feature uses it: <one line>
+- Data needed, and permission to use it: <available and allowed | not yet, so not ready>
+- We stop if: <finding, cost, or date>
+
 **Success looks like:** <observable result — a metric moves, a task becomes possible>
+
+**Result check:** <measure> is <value today>; expected <value> by <YYYY-MM-DD>; owner <name>
+- Result: <met / not met / unknown, with the number> → <keep / change / remove>
 
 ## Domain context
 
@@ -78,6 +87,7 @@ Explicitly not in this Unit (the agent will otherwise happily build it):
 **Elaboration checklist** (the human gate before `Ready`):
 
 - [ ] Intent unambiguous — the room agrees on what "done" means
+- [ ] Intent check answered, and the result check has a measure, a date, and an owner
 - [ ] Every AC testable as written
 - [ ] Domain links resolve (model, language, events, ADRs)
 - [ ] Threat-model pass done; mitigations are ACs

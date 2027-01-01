@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: developers, product owners, engineering leaders
-reviewed: 2026-12-28
+reviewed: 2027-01-01
 review-cadence: quarterly
 ---
 
@@ -13,7 +13,7 @@ The scenario: the Payments pod (three developers, product owner Dana, QA Priya, 
 
 ## Monday 09:40 — Mob Elaboration
 
-Dana brings the intent: "Customers whose card payment fails should be able to retry without re-entering details. Support tickets about failed payments are 11% of volume and most are just people trying again."
+Dana brings the intent: "Customers whose card payment fails should be able to retry without re-entering details. Support tickets about failed payments are 11% of volume and most are just people trying again." Dana answered the [intent check](01-ai-dlc-methodology.md#before-elaboration-the-intent-check) on Friday: the evidence is the ticket count, the data is already in the payments context, and the idea stops if the provider forbids repeated authorizations.
 
 The Driver (Sam, rotating) opens a session in plan mode with the `jira-elaboration` skill and the intent paragraph. Within four minutes the agent has drafted a Unit of Work and asked its clarifying questions. The pod keeps the questions in the log ([Chapter 01](01-ai-dlc-methodology.md#tips--tricks)):
 
@@ -57,6 +57,9 @@ most resolve on a manual second attempt. Owner: Dana (product).
 
 **Success looks like:** failed-payment tickets fall below 5% of volume within
 30 days of release; retry success rate is visible on the payments dashboard.
+
+**Result check:** failed-payment tickets are 11% of volume; expected below 5% by
+2026-10-02; owner Dana
 
 ## Domain context
 
@@ -119,6 +122,7 @@ Sam starts the Bolt with the Unit of Work as the session's task context, pulled 
 - Bolt id: B-2026-09-02-a
 - Driver: Sam · Navigator: Lee · Domain anchor: Aisha
 - Model tier: frontier for this plan; mid-tier for construction
+- Token tripwire: 3x the pod's median for material Bolts
 
 ## Scope of this Bolt
 
@@ -178,6 +182,7 @@ The agent halts and asks for a plan update — it does not proceed — if any of
 - A new dependency or a schema change is required
 - An accepted ADR would be contradicted
 - Two consecutive fixes fail the same test
+- Token use passes the tripwire
 
 ## Approval
 
@@ -251,10 +256,15 @@ Thirty-minute retro, focused on the agent collaboration. Two items reach the ste
 
 The `questions the AI asked` log gains four entries. The pod journal for the week records the 11:20 and 13:50 moments and the fact that the plan's stop condition worked exactly once and paid for itself.
 
+## Friday 2 October — The result check
+
+Dana compares the intent with what happened. Failed-payment tickets are at 6% of volume, down from 11% but short of the 5% target, so the result is **not met**. Most of the remaining tickets are from customers whose authorization hold had expired. The pod keeps the feature, and PAY-483, the Unit set aside on that first Monday, now has evidence behind it and goes to the next elaboration.
+
 ## What this example shows
 
 - **The expensive hour was 09:00 to 09:41.** Two plan corrections cost 27 minutes; either one found in the diff would have cost the afternoon.
 - **Every gate fired for a reason.** The plan gate caught a layering error, the stop condition caught a concurrency bug, human review caught an invented method, the pipeline caught a missing decorator. None of them was theater.
+- **The Unit was not finished at deploy.** A missed target, checked on the day it was due, chose the next Unit better than a backlog debate would have.
 - **The artifacts are the audit trail.** Intent, threat model, plan, deviation, PR, deploy event: a reader with no memory of the week can reconstruct why the code is the way it is, and so can the next agent session.
 
 ## References
