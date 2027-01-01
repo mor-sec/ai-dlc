@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: engineering leaders, pod members
-reviewed: 2026-09-18
+reviewed: 2027-01-01
 review-cadence: quarterly
 ---
 
@@ -29,6 +29,9 @@ Two rules apply to all of them. First, the allocation unit is the Unit of Work, 
 | **Change failure rate** | Deploys causing a rollback, hotfix, or incident ÷ total deploys. | Deploy events + incident tickets | monthly | Down. DORA definition, unchanged. |
 | **MTTR** | Incident open to resolved, median. | Incident tooling | monthly | Down. DORA definition, unchanged. |
 | **Review depth** | Substantive findings per review, where substantive means it changed the diff or the plan. Nits and approvals without comment count zero. | GitHub review comments with a `finding` label or reaction | weekly | Stable and non-zero. Zero for a pod for two weeks is review theater, not perfect code. |
+| **Results met** | Result checks recorded as met ÷ result checks due. Unknown and overdue count as not met. | Units of Work | quarterly | Up, slowly. Near 100% suggests targets set too low. |
+| **Late intent changes** | Units whose intent or acceptance criteria changed after the first Bolt plan was approved ÷ Units started. | Jira history + `docs/bolts/` | monthly | Down. Learning from a prototype first is the healthy alternative. |
+| **First-pass merges** | Bolts merged with no re-plan and no more than one round of requested changes ÷ Bolts merged. | `docs/bolts/` + GitHub | monthly | Up, while review depth stays non-zero. Up with review depth at zero is rubber-stamping. |
 
 ## Learning and security
 
@@ -45,6 +48,7 @@ Two rules apply to all of them. First, the allocation unit is the Unit of Work, 
 |---|---|---|---|---|
 | **Cost per validated Unit of Work** | Agent tokens + warehouse credits + CI minutes tagged to the Unit's Jira key, ÷ 1, reported per Unit and as a pod median. | Provider billing export, warehouse query history, CI usage API, joined on the key | monthly showback per pod | Trend, no target. Compare against rework rate: cheap Units with high rework are the expensive ones. |
 | **Token spend per pod** | Daily agent tokens per pod against a 30-day baseline. | Provider billing export | daily anomaly alert | Within baseline. A spike means an agent looping or a Unit sliced too large ([Chapter 07](../playbook/07-devops-automation.md#ai-in-operations-the-third-ai-dlc-phase)). |
+| **Tokens on discarded work** | Tokens on abandoned Bolts and reverted PRs ÷ all Unit tokens. Prototypes are excluded, because throwing them away is the plan. | Provider billing export + `docs/bolts/` | monthly | Down. The largest avoidable cost ([token efficiency reference](token-efficiency.md)). |
 | **Cost per answered prototype question** | Warehouse credits + tokens for a prototype Unit, from its first Bolt to its kill/keep/promote decision. | As above, filtered to `prototype` repos | per prototype | Visible. Makes the kill outcome look cheap and the immortal prototype look expensive ([Chapter 05](../playbook/05-rapid-prototyping.md#tips--tricks)). |
 
 ## Adoption and community

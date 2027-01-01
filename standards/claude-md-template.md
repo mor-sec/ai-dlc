@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: developers
-reviewed: 2026-09-29
+reviewed: 2027-01-01
 review-cadence: quarterly
 ---
 
@@ -27,6 +27,8 @@ before changing domain logic. Glossary: docs/domain/<context>/language.md.
 - Single test: `<command>`
 - Lint/format: `<command>`   # hooks run this on edit; fix rather than suppress
 - Local run: `<command>`
+- Verify: `<one command: lint, types, tests>`  # silent when green, prints failures
+  # only, exits non-zero; run it before saying a change is finished
 
 ## Architecture
 

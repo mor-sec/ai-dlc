@@ -94,6 +94,7 @@ Effort is the setting that controls how much the model thinks per request; `n/a`
 - **Showback:** each pod sees its own cost per validated Unit of Work, monthly ([metrics reference](metrics-reference.md)).
 - **Anomaly watch:** token spend per pod is baselined; spikes alert like any cloud-cost anomaly ([Chapter 07](../playbook/07-devops-automation.md)).
 - **What we don't do:** per-seat cost caps, per-prompt quotas, or downgrading review models to save money — all three optimize the number while degrading the system that makes the number cheap.
+- **Finding waste:** the patterns, the token tripwire, and a fifteen-minute check are in the [token efficiency reference](token-efficiency.md).
 
 ## Change log
 

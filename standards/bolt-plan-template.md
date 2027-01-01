@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: developers
-reviewed: 2026-09-29
+reviewed: 2027-01-01
 review-cadence: quarterly
 ---
 
@@ -22,6 +22,7 @@ The **stop conditions** section is the part that makes "plan then execute" a mec
 - Bolt id: B-YYYY-MM-DD-a
 - Driver: <name> · Navigator: <name> · Domain anchor: <name>
 - Model tier: frontier for this plan; <mid-tier> for construction (standards/model-selection.md)
+- Token tripwire: <3x the pod's median for this risk class | none yet, recording only>
 
 ## Scope of this Bolt
 
@@ -79,6 +80,8 @@ The agent halts and asks for a plan update — it does not proceed — if any of
 - Two consecutive fixes fail the same test (restart the session with what was learned,
   then escalate the model tier, then the pod)
 - A lane needs a file owned by another lane, or a change to lane 0
+- Token use passes the tripwire (the Driver watches this; find the cause before continuing,
+  standards/token-efficiency.md)
 
 ## Progress
 

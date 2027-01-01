@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: developers, product owners
-reviewed: 2026-09-29
+reviewed: 2027-01-01
 review-cadence: quarterly
 ---
 
@@ -43,7 +43,7 @@ This is a template, not a law. The invariants: elaboration is batched and synchr
 
 ## Fan-out inside a Bolt
 
-Once the plan is approved, the Driver may split construction into up to three **lanes**: parallel agent sessions, each in its own git worktree, each building a set of files no other lane touches. The pod still works on one Unit of Work at a time. Fan-out parallelizes the slices of one approved plan, never Units. Fan-out saves wall-clock time on generation. It adds no review capacity, so every rule below keeps review the limit.
+Once the plan is approved, the Driver may split construction into up to three **lanes**: parallel agent sessions, each in its own git worktree, each building a set of files no other lane touches. The pod still works on one Unit of Work at a time. Fan-out parallelizes the slices of one approved plan, never Units. Fan-out saves wall-clock time on generation. It adds no review capacity, and it costs more tokens, because every lane loads its own context. Every rule below keeps review the limit.
 
 - **Lanes are declared in the plan, not improvised.** The [Bolt plan](../standards/bolt-plan-template.md) lists each lane's files and tests, and the pod approves the split at the plan gate. No two lanes share a file. A Bolt with no Fan-out section runs in one session.
 - **Shared contracts go first, as lane 0.** Anything the lanes depend on together (an event schema, a port signature, a migration) is built in a single session and reviewed before any other lane starts. Lanes build against a reviewed contract, not against each other's work in progress.
@@ -68,6 +68,7 @@ A Unit of Work is done when:
 - [ ] Documentation and ADRs updated in the same PR ([Chapter 09](09-documentation-standards.md))
 - [ ] Deployed (or deployable behind a flag) through the pipeline
 - [ ] Jira issue closed with traceability links (PR, deploy)
+- [ ] [Result check](01-ai-dlc-methodology.md#after-release-the-result-check) booked: the measure is being recorded, with a date and an owner
 
 ## Review culture: the biggest change
 

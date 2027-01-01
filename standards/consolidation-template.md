@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: developers, domain anchors, QA
-reviewed: 2026-09-24
+reviewed: 2027-01-01
 review-cadence: quarterly
 ---
 
@@ -57,6 +57,17 @@ docs/domain/.
 - Time to approve by hour of day, review depth by day of week: <link to the dashboard; one sentence on the trend>
 - Rotation held? <yes / no, and why not>
 
+## Where the tokens went
+
+- Most expensive Bolt: <id>, <n>x the pod median for its risk class
+- Cause: <a pattern from standards/token-efficiency.md, or "worth it", with the reason>
+- Tokens on abandoned or reverted work: <share of the week>
+- One change: <line, or none>
+
+## Result checks due
+
+- <PROJ-123> — <met / not met / unknown, with the number> — <keep / change / remove>
+
 ## Next week
 
 - Units lined up for Monday's elaboration: <PROJ-…>
@@ -70,4 +81,5 @@ docs/domain/.
 - [ ] Every agent failure listed has a row in *What reaches steering*, or a written reason why no fix is possible
 - [ ] Each steering change is a separate PR, drafted and linked
 - [ ] Review debt is either empty or has a named re-reviewer and a date
+- [ ] Every result check that fell due this week has an answer
 - [ ] Nothing in this file is confidential beyond the repo's own classification ([Chapter 06](../playbook/06-security-shift-left.md#data-in-context-and-generated-code-ownership)); link to transcripts rather than pasting them

@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: developers, architects
-reviewed: 2026-11-03
+reviewed: 2027-01-01
 review-cadence: quarterly
 ---
 
@@ -57,6 +57,12 @@ Skills are packaged procedures the agent invokes for recurring tasks. Build a sh
 ### Subagents and review
 
 Use a second, context-clean agent session to review the first's diff ("fresh eyes" review) before human review — it reliably catches self-consistent nonsense the generating session can't see. This supplements, never replaces, the human review gate.
+
+Agent review needs a limit, because a reviewer asked to find problems always finds some, and each round re-reads the change:
+
+- **One reviewer with a written brief.** It checks correctness, security, and fit with the approved plan. It skips whatever a linter or CI already enforces.
+- **Findings are ranked.** Anything that would cause a fault comes first. Minor comments are capped at five.
+- **Two rounds at most.** If the second round still finds a serious problem, the plan or the slice is wrong, and the pod takes over.
 
 ### Parallel sessions
 
@@ -115,6 +121,17 @@ The metric that makes model spend governable is **cost per validated Unit of Wor
 
 This is the bridge to FinOps: pods see their own unit economics (showback per pod, per month), leadership budgets tokens the way it budgets cloud spend ([Chapter 11](11-learning-paths.md), Wave 1), and token-spend anomalies are an operational signal like any other cost anomaly ([Chapter 07](07-devops-automation.md)). Classic FinOps practices don't yet cover agent tokens — the playbook's position is: treat them as a first-class cloud cost with the Unit of Work as the allocation unit, rather than inventing a parallel process.
 
+### Where tokens are wasted
+
+Every turn sends the whole session to the model again, so cost grows with the size of the context and the number of turns. The biggest waste is earlier than that: a well-run session that builds the wrong thing. Look for waste in this order:
+
+1. **Work that is thrown away.** Abandoned Bolts and reverted changes. The fix is the [intent check](01-ai-dlc-methodology.md#before-elaboration-the-intent-check) and the plan gate.
+2. **Loops that do not converge.** Repeated fixes to one failure, or review rounds without a limit. The fix is to stop, restart with what was learned, and [bound the review](#subagents-and-review).
+3. **Context nobody needs.** Passing-test logs, whole-repo searches, long steering files, sessions that span unrelated tasks. The fix is a quiet verify command, exploration in a subagent, and [session hygiene](#session-hygiene).
+4. **Work that needs no model.** Formatting, counting, polling. The fix is a script or a hook.
+
+Each Bolt plan carries a **token tripwire**, set from the pod's own history. When a Bolt passes it, the Driver stops and finds the cause. It is a prompt to look, not a quota, and no one is measured by it. How to set it, the full list of patterns, and the evidence are in the [token efficiency reference](../standards/token-efficiency.md).
+
 ## Agent autonomy levels
 
 Everything above assumes a human at the keyboard. Agents also run unattended: in CI, on a schedule, triggered by an issue label. That is useful for chores and dangerous by default, because the human gate between "the agent read something" and "the agent did something" ([Chapter 06](06-security-shift-left.md#securing-the-agents-themselves)) is exactly what an unattended run removes. So every agent run has a declared **autonomy level**, and the level decides what it may touch.
@@ -171,6 +188,7 @@ Standardizing on one primary agent ([ADR 0002](../docs/adr/0002-claude-code-as-p
 - **The unattended merger.** A scheduled agent given merge rights "just for dependency bumps", which then merges a compromised package or a change a prompt-injected issue asked for. Unattended agents author; people merge.
 - **Unbounded permissions for convenience.** One `rm -rf` story ends your rollout. Expand the allowlist deliberately, never wholesale.
 - **Vendor dependence by omission.** No retention terms on file, no fallback drill, no eval suite; the first model deprecation becomes a quarter of rework. Governance is a page of ADRs and one drill a year; write them before the pilot starts.
+- **Cutting tokens instead of waste.** A quota per developer, a cheaper reviewer, a skipped plan. The bill falls for a month, and the rework arrives the month after.
 - **Paying for seats, skipping enablement.** Tool licenses without the [learning program](11-learning-paths.md) yields Copilot-as-autocomplete usage patterns and disappointing metrics.
 
 ## Tips & tricks
@@ -186,3 +204,4 @@ Standardizing on one primary agent ([ADR 0002](../docs/adr/0002-claude-code-as-p
 - Previous: [Chapter 02 — Ways of Working](02-ways-of-working.md) · Next: [Chapter 04 — Architecture](04-architecture.md)
 - Templates: [CLAUDE.md starter](../standards/claude-md-template.md)
 - [Claude Code docs](https://docs.claude.com/en/docs/claude-code) · [Model Context Protocol](https://modelcontextprotocol.io)
+- Cost: [Token efficiency reference](../standards/token-efficiency.md) · [ADR 0032 — Tripwire and bounded review](../docs/adr/0032-cut-token-waste-with-a-tripwire-and-bounded-review.md)
