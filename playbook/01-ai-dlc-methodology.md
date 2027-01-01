@@ -62,7 +62,7 @@ A tool changes what one person can do. A lifecycle changes what an organization 
 
 AI-DLC inverts the traditional model:
 
-> **AI orchestrates the process — generating plans, code, tests, and infrastructure at each stage — and humans verify and approve before execution proceeds.**
+> **The agent does the drafting: plans, code, tests, infrastructure. Nothing it drafts takes effect until a named person has checked it and said yes.**
 
 Two things must both be true for this to work:
 
@@ -74,8 +74,8 @@ Two things must both be true for this to work:
 | Traditional | AI-DLC | What changed |
 |---|---|---|
 | Epic / feature | **Unit of Work** | A business intent plus everything needed to execute it: stories, acceptance criteria, risks, domain context. Written *with* AI during Mob Elaboration. |
-| Sprint (2 weeks) | **Bolt** | An intense execution cycle measured in **hours to days**. A Bolt takes one Unit of Work (or a slice of one) from plan to reviewed, tested, deployable code. |
-| Scrum team (7±2) | **AI Pod** | 2–3 developers working mob-style with AI agents. Smaller teams, dramatically higher throughput, no handoffs. |
+| Sprint (2 weeks) | **Bolt** | One short build cycle, finished **the same day or within a few days**. A Bolt takes one Unit of Work (or a slice of one) from plan to reviewed, tested, deployable code. |
+| Scrum team (7±2) | **AI Pod** | Two or three developers who share one screen and one set of agents. Smaller teams, dramatically higher throughput, no handoffs. |
 | Backlog grooming | **Mob Elaboration** | A synchronous session where the pod, product, and QA translate business intent into Units of Work — with AI generating drafts and clarifying questions in real time. |
 | Sprint execution | **Mob Construction** | The pod works together while agents generate code, tests, and IaC; humans review continuously rather than at the end. |
 | Center of Excellence | **Community of practice** | A voluntary, cross-team network of practitioners that owns the practice and improves it through normal PRs, with no approval authority. Adoption spreads by evidence and peers, not by a central gate ([Chapter 12](12-adoption-strategy.md#the-community-of-practice)). |
@@ -133,7 +133,7 @@ Key disciplines:
 
 **Goal:** deploy safely and learn continuously.
 
-AI-generated IaC deploys through CI/CD with **risk-based gates**: routine changes flow through automated validation; material changes (schema migrations, auth changes, public API changes) require human approval ([Chapter 07](07-devops-automation.md)). In production, agents do first-line incident investigation — correlating alerts, logs, and recent deploys into a hypothesis a human confirms. Operational insights feed back into the next Inception.
+AI-generated IaC deploys through CI/CD with **risk-based gates**: low-risk changes ship once the checks pass; schema migrations, auth changes, and public API changes wait for a named approver ([Chapter 07](07-devops-automation.md)). In production, agents do first-line incident investigation — correlating alerts, logs, and recent deploys into a hypothesis a human confirms. Operational insights feed back into the next Inception.
 
 ## The validation gates
 

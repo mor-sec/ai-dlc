@@ -28,7 +28,7 @@ The architecture rules of [Chapter 04](04-architecture.md) contain the model the
 
 ## Choose the simplest pattern that works
 
-Start every AI feature at the simplest shape that could pass its eval set, and move up only when the eval results show it falls short. The distinction that matters is who decides the next step. In a **fixed workflow**, code decides: it calls the model a known number of times in a known order. In an **agent loop**, the model decides: it calls a tool, reads the result, and chooses what to do next until it judges the task done.
+Start every AI feature at the simplest shape that could pass its eval set, and move up only when the eval results show it falls short. The distinction that matters is who decides the next step. In a **fixed workflow**, code decides: it calls the model a known number of times in a known order. In an **agent loop**, the model decides: it calls a tool, reads the result, and chooses what to do next until it judges the task done. The distinction and the patterns below draw on Anthropic's [Building effective agents](https://www.anthropic.com/research/building-effective-agents).
 
 1. **One model call**, with retrieval if the feature needs documents, and a good prompt. Most classification, extraction, summarisation, and drafting features never need more.
 2. **A fixed workflow**, when one call cannot do the job well:
@@ -43,12 +43,12 @@ Each step up costs latency, tokens, and predictability. An agent loop's errors c
 
 ## Design tools for the model
 
-A tool the model calls is an interface for a model, not a thin wrapper over an API, and its design decides how well the feature works. The same rules apply to the MCP servers the organization builds for its development agents ([Chapter 03](03-tooling-strategy.md#mcp-servers)).
+A tool the model calls is an interface for a model, not a thin wrapper over an API, and its design decides how well the feature works. The rules below draw on Anthropic's [Writing effective tools for AI agents](https://www.anthropic.com/engineering/writing-tools-for-agents). The same rules apply to the MCP servers the organization builds for its development agents ([Chapter 03](03-tooling-strategy.md#mcp-servers)).
 
-- **Few tools, shaped like tasks.** One `schedule_meeting` beats `list_users`, `list_calendars`, and `create_event` that the model must chain correctly. Build the tools the feature's tasks need, not one per API endpoint.
-- **Names that say where they belong.** Namespace tools by system and resource (`billing_find_invoice`, `jira_search_issues`) so the model picks the right one when several servers are loaded.
+- **Few tools, shaped like tasks.** One `refund_order` beats `get_order`, `get_payment`, and `post_refund` that the model must chain correctly. Build the tools the feature's tasks need, not one per API endpoint.
+- **Names that say where they belong.** Start each tool name with the system it touches, then the thing it acts on (`billing_find_invoice`, `jira_search_issues`) so the model picks the right one when several servers are loaded.
 - **Return meaning, not identifiers.** Names, titles, and human-readable references rather than opaque IDs, and only the fields the task needs. Every returned token is context the model must read.
-- **Bounded responses.** Pagination, filters, and truncation with sensible defaults, so one broad query cannot flood the context. A truncated response says so and says how to narrow the query.
+- **Bounded responses.** Cap what a call can return, and let the model ask for the next part, so one broad query cannot flood the context. A truncated response says so and says how to narrow the query.
 - **Errors that teach.** An error says what was wrong with the call and how to fix it ("date must be ISO 8601, e.g. 2026-09-29"), not a status code.
 - **Descriptions written for a new colleague.** What the tool does, when to use it instead of its neighbours, and what each parameter means, with an example. The model reads nothing else before choosing.
 - **Evaluated, not assumed.** Tools are part of the system under test: the eval set includes realistic multi-step tasks that need them, and the transcripts of failed cases are read for wrong tool choices, malformed calls, and wasted calls. A tool change runs the eval gate like a prompt change.

@@ -1,7 +1,7 @@
 ---
 owner: platform-enablement
 audience: engineering leaders, developers
-reviewed: 2026-09-29
+reviewed: 2026-12-28
 review-cadence: quarterly
 ---
 
@@ -11,7 +11,7 @@ Tool licenses without enablement produce autocomplete users and disappointing me
 
 ## The enablement program (three waves)
 
-Mirrors AWS's recommended AI-DLC adoption path:
+Three waves. The phases follow [AWS's published approach](https://aws.amazon.com/blogs/industries/ai-driven-development-lifecycle-for-financial-services/); the durations and outputs are this playbook's own.
 
 1. **Executive alignment (2–4 weeks).** Leadership internalizes what actually changes: team shapes (AI Pods), metrics (Units of Work and lead time, not story points or LOC), budget shape (tokens and enablement, fewer seats — budgeted like cloud spend, with showback per pod at cost per validated Unit of Work, [Chapter 03](03-tooling-strategy.md#unit-economics-cost-per-validated-unit-of-work)), and the review-capacity bottleneck. Output: a signed-off [pilot charter](../standards/pilot-charter-template.md) naming pods, scope, and success criteria; how to earn the signatures is [Chapter 12](12-adoption-strategy.md#earning-stakeholder-buy-in). Skipping this wave is how pilots succeed and programs still die.
 2. **Technical enablement (4–6 weeks, overlapping).** Architects and senior engineers build the shared foundations the pods will stand on: steering-file baseline, skill library seeds, [reference pipeline](07-devops-automation.md), [Jira integration](08-github-jira.md), agent permissions and [security guardrails](06-security-shift-left.md). Output: a "paved road" a pilot pod can walk on day one.
